@@ -1,0 +1,16 @@
+# Secrets
+*.pem
+*.key
+*.sig
+
+# Build artifacts
+*.zip
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db

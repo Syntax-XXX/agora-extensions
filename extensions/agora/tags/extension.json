@@ -1,0 +1,25 @@
+{
+    "id": "agora/tags",
+    "name": {
+        "de": "Tags",
+        "en": "Tags"
+    },
+    "description": {
+        "de": "Tags (max 5 pro Thread), Tag-Seiten, Tag-Filter",
+        "en": "Tags (max 5 per thread), tag pages, tag filter"
+    },
+    "version": "1.0.0",
+    "type": "extension",
+    "requires": {
+        "agora": "^1.0",
+        "php": ">=8.1"
+    },
+    "category": "organization",
+    "icon": "tag",
+    "license": "MIT",
+    "bootstrap": "src/Extension.php",
+    "assets": {
+        "css": ["tags.css"],
+        "js": ["tags.js"]
+    }
+}

@@ -1,0 +1,48 @@
+name: Deploy Registry to GitHub Pages
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v4
+
+      - name: Build registry index
+        run: |
+          mkdir -p public/extensions
+          # Generate registry.json from extension.json files
+          echo '{ "extensions": [] }' > public/registry.json
+          for ext_dir in extensions/*/; do
+            if [ -f "${ext_dir}extension.json" ]; then
+              cp "${ext_dir}"public/registry.json 2>/dev/null || true
+            fi
+          done
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

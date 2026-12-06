@@ -1,0 +1,25 @@
+{
+    "id": "agora/polls",
+    "name": {
+        "de": "Umfragen",
+        "en": "Polls"
+    },
+    "description": {
+        "de": "Einzel- und Mehrfachauswahl, Enddatum, Ergebnisse nach Wahl oder Ende",
+        "en": "Single/multiple choice, end date, results after vote or after end"
+    },
+    "version": "1.0.0",
+    "type": "extension",
+    "requires": {
+        "agora": "^1.0",
+        "php": ">=8.1"
+    },
+    "category": "engagement",
+    "icon": "chart",
+    "license": "MIT",
+    "bootstrap": "src/Extension.php",
+    "assets": {
+        "css": ["polls.css"],
+        "js": ["polls.js"]
+    }
+}

@@ -1,0 +1,25 @@
+{
+    "id": "agora/solved",
+    "name": {
+        "de": "Gelöst",
+        "en": "Solved Answers"
+    },
+    "description": {
+        "de": "Lösung markieren (Autor oder Moderator), Gelöst-Filter, Lösung unter dem ersten Beitrag",
+        "en": "Mark solution (author or mod), solved filter, solution shown under the first post"
+    },
+    "version": "1.0.0",
+    "type": "extension",
+    "requires": {
+        "agora": "^1.0",
+        "php": ">=8.1"
+    },
+    "category": "qna",
+    "icon": "check-circle",
+    "license": "MIT",
+    "bootstrap": "src/Extension.php",
+    "assets": {
+        "css": ["solved.css"],
+        "js": ["solved.js"]
+    }
+}
