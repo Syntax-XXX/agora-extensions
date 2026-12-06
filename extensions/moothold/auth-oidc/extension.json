@@ -1,0 +1,17 @@
+{
+    "id": "moothold/auth-oidc",
+    "name": {
+        "de": "OIDC-Authentifizierung",
+        "en": "OIDC Authentication"
+    },
+    "version": "1.0.0",
+    "type": "extension",
+    "requires": {
+        "moothold": "^1.0",
+        "php": ">=8.1"
+    },
+    "category": "security",
+    "icon": "key",
+    "license": "MIT",
+    "bootstrap": "src/Extension.php"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "moothold/seo-feeds",
+  "name": {
+    "de": "RSS & SEO",
+    "en": "RSS & SEO Feeds"
+  },
+  "version": "1.0.0",
+  "type": "extension",
+  "requires": {
+    "moothold": "^1.0",
+    "php": ">=8.1"
+  },
+  "category": "seo",
+  "icon": "rss",
+  "license": "MIT",
+  "bootstrap": "src/Extension.php"
+}

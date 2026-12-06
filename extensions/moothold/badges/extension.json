@@ -1,0 +1,25 @@
+{
+    "id": "moothold/badges",
+    "name": {
+        "de": "Abzeichen",
+        "en": "Badges"
+    },
+    "description": {
+        "de": "Automatische Abzeichen (Erster Beitrag, 10/100 Beiträge, erste Lösung, 1 Jahr Mitglied, beliebter Beitrag) + manuelle Abzeichen, Bestenliste",
+        "en": "Automatic badges (first post, 10/100 posts, first solution, 1 year member, popular post) + manual badges, leaderboard"
+    },
+    "version": "1.0.0",
+    "type": "extension",
+    "requires": {
+        "moothold": "^1.0",
+        "php": ">=8.1"
+    },
+    "category": "community",
+    "icon": "award",
+    "license": "MIT",
+    "bootstrap": "src/Extension.php",
+    "assets": {
+        "css": ["badges.css"],
+        "js": ["badges.js"]
+    }
+}

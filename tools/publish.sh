@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Publish the official Agora registry to GitHub Pages (branch gh-pages).
+# Publish the official Moothold registry to GitHub Pages (branch gh-pages).
 #
 #   tools/publish.sh            build + sign + push
 #   tools/publish.sh --dry-run  build + sign into ./dist only, push nothing
@@ -11,14 +11,14 @@
 #   4. tools/catalog.php      -> dist/index.html (human-readable catalog)
 #   5. copies keys/registry.pub, adds .nojekyll, and force-pushes dist/ as the only commit of branch gh-pages
 #
-# The private key never enters git or CI. Default location: ~/.config/agora/registry.key
-# (override with AGORA_REGISTRY_KEY=/path/to/key). Keep a backup of it: without it no update can be signed,
+# The private key never enters git or CI. Default location: ~/.config/moothold/registry.key
+# (override with MOOTHOLD_REGISTRY_KEY=/path/to/key). Keep a backup of it: without it no update can be signed,
 # and every installed forum would have to trust a new public key.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-BASE_URL="${AGORA_REGISTRY_URL:-https://syntax-xxx.github.io/agora-extensions}"
-KEY="${AGORA_REGISTRY_KEY:-$HOME/.config/agora/registry.key}"
+BASE_URL="${MOOTHOLD_REGISTRY_URL:-https://syntax-xxx.github.io/moothold-extensions}"
+KEY="${MOOTHOLD_REGISTRY_KEY:-$HOME/.config/moothold/registry.key}"
 DRY=false
 [ "${1:-}" = "--dry-run" ] && DRY=true
 

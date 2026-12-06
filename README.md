@@ -1,28 +1,28 @@
-# Agora extensions
+# Moothold extensions
 
-> ⚠️ **Early beta.** Only `agora/auth-oidc` (OpenID Connect login) works today. The flavors install their extension
+> ⚠️ **Early beta.** Only `moothold/auth-oidc` (OpenID Connect login) works today. The flavors install their extension
 > sets, and everything else is a placeholder that installs but does nothing yet. The
-> [catalog](https://syntax-xxx.github.io/agora-extensions/) shows the status of every package.
+> [catalog](https://syntax-xxx.github.io/moothold-extensions/) shows the status of every package.
 
-Official extensions, themes, language packs and flavors for [Agora](https://github.com/Syntax-XXX/agora), the
+Official extensions, themes, language packs and flavors for [Moothold](https://github.com/Syntax-XXX/moothold), the
 modular PHP forum. This repository is also the **official registry**: its build is published on GitHub Pages, and
-Agora installs and updates packages from there.
+Moothold installs and updates packages from there.
 
 | | |
 |---|---|
-| Catalog | https://syntax-xxx.github.io/agora-extensions/ |
-| Index | https://syntax-xxx.github.io/agora-extensions/index.json (+ `index.json.sig`) |
+| Catalog | https://syntax-xxx.github.io/moothold-extensions/ |
+| Index | https://syntax-xxx.github.io/moothold-extensions/index.json (+ `index.json.sig`) |
 | Public key | [`keys/registry.pub`](keys/registry.pub), also served as `registry.pub` |
-| Docs | https://syntax-xxx.github.io/agora/developers/registry/ |
+| Docs | https://syntax-xxx.github.io/moothold/developers/registry/ |
 
 ## Install a package into a forum
 
 ```bash
-php bin/agora ext install agora/auth-oidc \
-    --registry https://syntax-xxx.github.io/agora-extensions/index.json --registry-key registry.pub
+php bin/moothold ext install moothold/auth-oidc \
+    --registry https://syntax-xxx.github.io/moothold-extensions/index.json --registry-key registry.pub
 ```
 
-Agora downloads the signed index, checks the signature with the public key, downloads the zip and checks its
+Moothold downloads the signed index, checks the signature with the public key, downloads the zip and checks its
 SHA-256 against the index. If anything does not match, nothing is installed.
 
 ## Layout
@@ -45,14 +45,14 @@ keys/registry.pub               public key that forums use to verify the index (
 3. Run `tools/publish.sh --dry-run`, look at `dist/index.html`, then run `tools/publish.sh`.
 
 The script refuses to publish if the private key does not match `keys/registry.pub`, if a zip does not match its
-hash, or if the signature does not verify. It looks for the private key in `~/.config/agora/registry.key`
-(override with `AGORA_REGISTRY_KEY`). Keep a backup of that key somewhere safe: without it no update can be signed.
+hash, or if the signature does not verify. It looks for the private key in `~/.config/moothold/registry.key`
+(override with `MOOTHOLD_REGISTRY_KEY`). Keep a backup of that key somewhere safe: without it no update can be signed.
 
 GitHub Pages serves the `gh-pages` branch. Each publish replaces that branch with a single commit.
 
 ## Write your own extension
 
-See the [extension SDK guide](https://syntax-xxx.github.io/agora/developers/extensions/). Third-party
+See the [extension SDK guide](https://syntax-xxx.github.io/moothold/developers/extensions/). Third-party
 extensions do not have to live here: any static web host can serve a registry built with these tools and signed
 with your own key.
 

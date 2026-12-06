@@ -1,0 +1,17 @@
+{
+    "id": "moothold/auth-2fa",
+    "name": {
+        "de": "Zwei-Faktor-Authentifizierung",
+        "en": "Two-Factor Authentication"
+    },
+    "version": "1.0.0",
+    "type": "extension",
+    "requires": {
+        "moothold": "^1.0",
+        "php": ">=8.1"
+    },
+    "category": "security",
+    "icon": "shield",
+    "license": "MIT",
+    "bootstrap": "src/Extension.php"
+}

@@ -1,0 +1,25 @@
+{
+    "id": "moothold/private-messages",
+    "name": {
+        "de": "Private Nachrichten",
+        "en": "Private Messages"
+    },
+    "description": {
+        "de": "1:1 und Gruppengespräche mit Unread-Status, Verlassen und Blockieren",
+        "en": "1:1 and group conversations (max 10), unread state, leave, block user"
+    },
+    "version": "1.0.0",
+    "type": "extension",
+    "requires": {
+        "moothold": "^1.0",
+        "php": ">=8.1"
+    },
+    "category": "communication",
+    "icon": "message",
+    "license": "MIT",
+    "bootstrap": "src/Extension.php",
+    "assets": {
+        "css": ["pm.css"],
+        "js": ["pm.js"]
+    }
+}

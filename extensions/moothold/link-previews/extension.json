@@ -1,0 +1,17 @@
+{
+    "id": "moothold/link-previews",
+    "name": {
+        "de": "Link-Vorschauen",
+        "en": "Link Previews"
+    },
+    "version": "1.0.0",
+    "type": "extension",
+    "requires": {
+        "moothold": "^1.0",
+        "php": ">=8.1"
+    },
+    "category": "rich-media",
+    "icon": "link",
+    "license": "MIT",
+    "bootstrap": "src/Extension.php"
+}

@@ -4,7 +4,7 @@
  *
  * Usage:
  *   php tools/catalog.php dist/index.json --stability tools/stability.json \
- *       --registry-url https://syntax-xxx.github.io/agora-extensions --pubkey keys/registry.pub --output dist/index.html
+ *       --registry-url https://syntax-xxx.github.io/moothold-extensions --pubkey keys/registry.pub --output dist/index.html
  *
  * Everything the page needs (fonts, CSS) is written next to it under assets/; it loads nothing from other hosts.
  */
@@ -65,7 +65,7 @@ foreach (array_merge($index['flavors'] ?? [], $index['packages'] ?? []) as $p) {
 $groups = ['flavor' => [], 'extension' => [], 'theme' => [], 'language' => []];
 foreach ($all as $p) {
     $type = $p['type'] ?? 'extension';
-    if ($type === 'extension' && str_starts_with($p['id'], 'agora/lang-')) {
+    if ($type === 'extension' && str_starts_with($p['id'], 'moothold/lang-')) {
         $type = 'language';
     }
     $groups[$type][] = $p;
@@ -76,7 +76,7 @@ foreach ($groups as &$g) {
 unset($g);
 $titles = [
     'flavor'    => ['Flavors', 'A starting configuration: a set of extensions chosen during installation.'],
-    'extension' => ['Extensions', 'Features you can add to any Agora forum.'],
+    'extension' => ['Extensions', 'Features you can add to any Moothold forum.'],
     'theme'     => ['Themes', 'Alternative looks. Themes only change appearance.'],
     'language'  => ['Language packs', 'Additional interface languages.'],
 ];
@@ -101,26 +101,26 @@ ob_start();
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agora extension registry</title>
-<meta name="description" content="Official extensions, themes, flavors and language packs for the Agora forum.">
+<title>Moothold extension registry</title>
+<meta name="description" content="Official extensions, themes, flavors and language packs for the Moothold forum.">
 <link rel="stylesheet" href="assets/catalog.css">
 </head>
 <body>
 <header class="top">
   <div class="wrap top-inner">
-    <a class="brand" href="./">Agora <span>registry</span></a>
+    <a class="brand" href="./">Moothold <span>registry</span></a>
     <nav aria-label="Project">
-      <a href="https://github.com/Syntax-XXX/agora">Forum</a>
-      <a href="https://syntax-xxx.github.io/agora/">Docs</a>
-      <a href="https://github.com/Syntax-XXX/agora-extensions">Source</a>
+      <a href="https://github.com/Syntax-XXX/moothold">Forum</a>
+      <a href="https://syntax-xxx.github.io/moothold/">Docs</a>
+      <a href="https://github.com/Syntax-XXX/moothold-extensions">Source</a>
     </nav>
   </div>
 </header>
 <main class="wrap">
   <section class="intro">
-    <h1>Extensions for Agora</h1>
+    <h1>Extensions for Moothold</h1>
     <p class="lede">Everything listed here can be installed from your forum's admin area or with
-      <code>php bin/agora ext install &lt;id&gt;</code>. Every package is checked against a SHA-256 hash, and the
+      <code>php bin/moothold ext install &lt;id&gt;</code>. Every package is checked against a SHA-256 hash, and the
       list itself is signed, so a tampered download is refused.</p>
     <p class="notice"><strong>Early beta.</strong> <?= $h($ready) ?> of <?= $h($total) ?> packages do something today (marked
       Stable, Beta or Preview); the rest are placeholders that install but do nothing yet. The status of each package is shown below.</p>
@@ -173,10 +173,10 @@ ob_start();
     <p>Point a forum at this registry with <code>--registry</code> and <code>--registry-key</code>, or verify it by
       hand:</p>
 <pre><code># install a flavor with its extensions
-php bin/agora install --flavor community --registry <?= $h($base) ?>/index.json --registry-key registry.pub ...
+php bin/moothold install --flavor community --registry <?= $h($base) ?>/index.json --registry-key registry.pub ...
 
 # install a single extension
-php bin/agora ext install agora/auth-oidc --registry <?= $h($base) ?>/index.json --registry-key registry.pub
+php bin/moothold ext install moothold/auth-oidc --registry <?= $h($base) ?>/index.json --registry-key registry.pub
 
 # check the signature yourself
 curl -sO <?= $h($base) ?>/index.json -sO <?= $h($base) ?>/index.json.sig -sO <?= $h($base) ?>/registry.pub
@@ -192,7 +192,7 @@ openssl dgst -sha256 -verify registry.pub -signature index.json.sig index.json</
   </section>
 </main>
 <footer class="foot">
-  <div class="wrap">Agora is free software. Fonts: IBM Plex Sans and Fraunces, SIL Open Font License 1.1
+  <div class="wrap">Moothold is free software. Fonts: IBM Plex Sans and Fraunces, SIL Open Font License 1.1
     (<a href="assets/fonts/OFL-IBM-Plex.txt">Plex</a>, <a href="assets/fonts/OFL-Fraunces.txt">Fraunces</a>).
     This page loads nothing from other servers.</div>
 </footer>

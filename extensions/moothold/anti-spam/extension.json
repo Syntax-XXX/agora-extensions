@@ -1,0 +1,17 @@
+{
+    "id": "moothold/anti-spam",
+    "name": {
+        "de": "Anti-Spam",
+        "en": "Anti-Spam"
+    },
+    "version": "1.0.0",
+    "type": "extension",
+    "requires": {
+        "moothold": "^1.0",
+        "php": ">=8.1"
+    },
+    "category": "security",
+    "icon": "ban",
+    "license": "MIT",
+    "bootstrap": "src/Extension.php"
+}

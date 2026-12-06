@@ -1,0 +1,31 @@
+{
+  "id": "moothold/flavor-intranet",
+  "name": {
+    "en": "Flavor Intranet",
+    "de": "Flavor Intranet"
+  },
+  "version": "1.0.0",
+  "type": "flavor",
+  "license": "MIT",
+  "bootstrap": "src/Extension.php",
+  "description": {
+    "en": "Intranet flavor with organization features",
+    "de": "Intranet-Flavor mit Organisationsfunktionen"
+  },
+  "category": "distribution",
+  "icon": "building",
+  "requires": {
+    "moothold": "^1.0",
+    "php": ">=8.1",
+    "moothold/auth-2fa": "^1.0",
+    "moothold/api-webhooks": "^1.0",
+    "moothold/seo-feeds": "^1.0",
+    "moothold/search-advanced": "^1.0"
+  },
+  "dependencies": {
+    "moothold/auth-2fa": "^1.0",
+    "moothold/api-webhooks": "^1.0",
+    "moothold/seo-feeds": "^1.0",
+    "moothold/search-advanced": "^1.0"
+  }
+}

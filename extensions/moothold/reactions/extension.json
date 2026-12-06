@@ -1,0 +1,17 @@
+{
+    "id": "moothold/reactions",
+    "name": {
+        "de": "Reaktionen",
+        "en": "Reactions"
+    },
+    "version": "1.0.0",
+    "type": "extension",
+    "requires": {
+        "moothold": "^1.0",
+        "php": ">=8.1"
+    },
+    "category": "engagement",
+    "icon": "smile",
+    "license": "MIT",
+    "bootstrap": "src/Extension.php"
+}
