@@ -83,7 +83,7 @@ $titles = [
 
 $counts = array_count_values(array_map(fn($p) => $levels[$p['id']] ?? $default, array_values($all)));
 $total = array_sum($counts);
-$ready = ($counts['stable'] ?? 0) + ($counts['beta'] ?? 0);
+$ready = $total - ($counts['placeholder'] ?? 0);
 
 $fingerprint = '';
 if ($opt['pubkey'] && is_file($opt['pubkey'])) {
@@ -122,8 +122,8 @@ ob_start();
     <p class="lede">Everything listed here can be installed from your forum's admin area or with
       <code>php bin/agora ext install &lt;id&gt;</code>. Every package is checked against a SHA-256 hash, and the
       list itself is signed, so a tampered download is refused.</p>
-    <p class="notice"><strong>Early beta.</strong> <?= $h($ready) ?> of <?= $h($total) ?> packages work today; the
-      rest are placeholders that install but do nothing yet. The status of each package is shown below.</p>
+    <p class="notice"><strong>Early beta.</strong> <?= $h($ready) ?> of <?= $h($total) ?> packages do something today (marked
+      Stable, Beta or Preview); the rest are placeholders that install but do nothing yet. The status of each package is shown below.</p>
   </section>
 
   <nav class="jump" aria-label="Sections">
