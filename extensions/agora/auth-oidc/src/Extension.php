@@ -241,6 +241,12 @@ class Extension implements ExtensionInterface
             return ['error' => 'Failed to create or link user'];
         }
 
+        // Refuse suspended/banned accounts (REVIEW 48)
+        if (!empty($user['is_suspended']) || in_array($user['status'] ?? 'active', ['suspended', 'banned'], true)) {
+            http_response_code(403);
+            return ['error' => 'Account suspended'];
+        }
+
         // Log the user in
         if (session_status() === PHP_SESSION_NONE) {
             session_start();
