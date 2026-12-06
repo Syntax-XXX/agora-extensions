@@ -2,7 +2,7 @@
   "_comment": "Status shown in the public catalog. Levels: stable, beta, preview, placeholder. Unlisted packages use 'default'. Raise a package's level only when it really works and has tests.",
   "default": "placeholder",
   "levels": {
-    "agora/auth-oidc": "beta",
+    "agora/auth-oidc": "preview",
     "agora/flavor-community": "preview",
     "agora/flavor-support": "preview",
     "agora/flavor-intranet": "preview"
