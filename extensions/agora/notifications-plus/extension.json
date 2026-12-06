@@ -1,0 +1,17 @@
+{
+  "id": "agora/notifications-plus",
+  "name": {
+    "de": "Benachrichtigungen Plus",
+    "en": "Notifications Plus"
+  },
+  "version": "1.0.0",
+  "type": "extension",
+  "requires": {
+    "agora": "^1.0",
+    "php": ">=8.1"
+  },
+  "category": "communication",
+  "icon": "bell",
+  "license": "MIT",
+  "bootstrap": "src/Extension.php"
+}

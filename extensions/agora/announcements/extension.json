@@ -1,0 +1,17 @@
+{
+    "id": "agora/announcements",
+    "name": {
+        "de": "Ankündigungen",
+        "en": "Announcements"
+    },
+    "version": "1.0.0",
+    "type": "extension",
+    "requires": {
+        "agora": "^1.0",
+        "php": ">=8.1"
+    },
+    "category": "communication",
+    "icon": "megaphone",
+    "license": "MIT",
+    "bootstrap": "src/Extension.php"
+}

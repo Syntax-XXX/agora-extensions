@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS agora_seo_redirects (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    thread_id INTEGER NOT NULL,
+    slug VARCHAR(255) NOT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE(thread_id)
+);

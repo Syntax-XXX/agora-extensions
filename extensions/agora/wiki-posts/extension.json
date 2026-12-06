@@ -1,0 +1,17 @@
+{
+    "id": "agora/wiki-posts",
+    "name": {
+        "de": "Wiki-Beiträge",
+        "en": "Wiki Posts"
+    },
+    "version": "1.0.0",
+    "type": "extension",
+    "requires": {
+        "agora": "^1.0",
+        "php": ">=8.1"
+    },
+    "category": "qna",
+    "icon": "book",
+    "license": "MIT",
+    "bootstrap": "src/Extension.php"
+}
