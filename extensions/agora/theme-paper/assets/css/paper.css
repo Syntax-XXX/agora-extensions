@@ -1,0 +1,17 @@
+/* Theme: Paper - Warm Cream Paper */
+:root {
+    --bg-primary: #fdf8ec;
+    --bg-secondary: #f5ead6;
+    --bg-tertiary: #efe0c8;
+    --text-primary: #2c2417;
+    --text-secondary: #6b5d4d;
+    --accent: #8b6914;
+    --border-color: #e0d0b0;
+    --card-bg: #fdf8ec;
+    --hover-bg: #f0e4cc;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+}

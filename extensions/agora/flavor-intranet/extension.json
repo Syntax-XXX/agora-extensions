@@ -1,0 +1,31 @@
+{
+  "id": "agora/flavor-intranet",
+  "name": {
+    "en": "Flavor Intranet",
+    "de": "Flavor Intranet"
+  },
+  "version": "1.0.0",
+  "type": "flavor",
+  "license": "MIT",
+  "bootstrap": "src/Extension.php",
+  "description": {
+    "en": "Intranet flavor with organization features",
+    "de": "Intranet-Flavor mit Organisationsfunktionen"
+  },
+  "category": "distribution",
+  "icon": "building",
+  "requires": {
+    "agora": "^1.0",
+    "php": ">=8.1",
+    "agora/auth-2fa": "^1.0",
+    "agora/api-webhooks": "^1.0",
+    "agora/seo-feeds": "^1.0",
+    "agora/search-advanced": "^1.0"
+  },
+  "dependencies": {
+    "agora/auth-2fa": "^1.0",
+    "agora/api-webhooks": "^1.0",
+    "agora/seo-feeds": "^1.0",
+    "agora/search-advanced": "^1.0"
+  }
+}

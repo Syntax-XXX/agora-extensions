@@ -1,20 +1,22 @@
 #!/usr/bin/env php
 <?php
 /**
- * Sign — Sign a built extension .zip file.
+ * Sign — Sign a built extension .zip file OR index.json.
  *
- * Usage: php tools/sign.php <extension.zip> [--key-file <path>] [--output <path>]
+ * Usage:
+ *   php tools/sign.php <extension.zip> [--key-file <path>] [--output <path>]
+ *   php tools/sign.php <index.json> [--key-file <path>] [--output <path>]
  *
  * Produces:
- *   <output>.sig  — SHA-256 hash of the zip, signed with RSA
+ *   <output>.sig  — SHA-256 hash of the file, signed with RSA
  *
  * The signature file contains:
- *   base64( RSA-SHA256( SHA-256( zip_contents ) ) )
+ *   base64( RSA-SHA256( SHA-256( file_contents ) ) )
  */
 
 declare(strict_types=1);
 
-$zipPath = null;
+$filePath = null;
 $keyFile = __DIR__ . '/../keys/private.pem';
 $output = null;
 
@@ -30,21 +32,21 @@ while ($i < count($argv)) {
             $i += 2;
             break;
         default:
-            if ($zipPath === null) {
-                $zipPath = $argv[$i];
+            if ($filePath === null) {
+                $filePath = $argv[$i];
             }
             $i++;
     }
 }
 
-if ($zipPath === null || !is_file($zipPath)) {
-    echo "Usage: php tools/sign.php <extension.zip> [--key-file <path>] [--output <path>]\n";
+if ($filePath === null || !is_file($filePath)) {
+    echo "Usage: php tools/sign.php <extension.zip|index.json> [--key-file <path>] [--output <path>]\n";
     exit(1);
 }
 
-$zipData = file_get_contents($zipPath);
-if ($zipData === false) {
-    echo "Error: Could not read {$zipPath}\n";
+$fileData = file_get_contents($filePath);
+if ($fileData === false) {
+    echo "Error: Could not read {$filePath}\n";
     exit(1);
 }
 
@@ -60,19 +62,19 @@ if ($privateKey === false) {
     exit(1);
 }
 
-$hash = hash('sha256', $zipData);
+$hash = hash('sha256', $fileData);
 $signature = null;
-$ok = openssl_sign($zipData, $signature, $privateKey, OPENSSL_ALGO_SHA256);
+$ok = openssl_sign($fileData, $signature, $privateKey, OPENSSL_ALGO_SHA256);
 if (!$ok) {
     echo "Error: Signing failed: " . openssl_error_string() . "\n";
     exit(1);
 }
 
-$baseDir = dirname($zipPath);
-$sigFile = $output !== null ? $output : $baseDir . '/' . basename($zipPath, '.zip') . '.sig';
+$baseDir = dirname($filePath);
+$sigFile = $output !== null ? $output : $baseDir . '/' . basename($filePath) . '.sig';
 file_put_contents($sigFile, $signature);
 
-echo "Signed: {$zipPath}\n";
+echo "Signed: {$filePath}\n";
 echo "SHA-256: {$hash}\n";
 echo "Signature: {$sigFile}\n";
 

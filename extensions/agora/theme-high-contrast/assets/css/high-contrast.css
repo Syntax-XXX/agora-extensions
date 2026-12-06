@@ -1,0 +1,21 @@
+/* Theme: High Contrast - Accessibility */
+:root {
+    --bg-primary: #000000;
+    --bg-secondary: #1a1a1a;
+    --text-primary: #ffffff;
+    --text-secondary: #e0e0e0;
+    --accent: #ffff00;
+    --border-color: #ffffff;
+    --card-bg: #1a1a1a;
+    --link-color: #00ffff;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+a {
+    color: var(--link-color);
+    text-decoration: underline;
+}

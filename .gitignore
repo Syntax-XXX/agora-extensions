@@ -14,3 +14,6 @@
 # OS
 .DS_Store
 Thumbs.db
+
+# registry build output (published by CI)
+dist/

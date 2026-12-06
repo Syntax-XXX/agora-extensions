@@ -13,19 +13,22 @@
 declare(strict_types=1);
 
 $dir = __DIR__ . '/../keys';
-foreach ($argv as $arg) {
-    if ($arg === '--output-dir' && isset($argv[$i + 1])) {
+$i = 1;
+while ($i < count($argv)) {
+    if ($argv[$i] === '--output-dir' && isset($argv[$i + 1])) {
         $dir = $argv[$i + 1];
+        $i += 2;
+    } else {
+        $i++;
     }
-    $i++;
 }
 
 if (!is_dir($dir)) {
     mkdir($dir, 0755, true);
 }
 
-$privateKeyPath = $dir . '/private.pem';
-$publicKeyPath = $dir . '/public.pem';
+$privateKeyPath = $dir . '/registry.key';
+$publicKeyPath = $dir . '/registry.pub';
 
 echo "Generating RSA-2048 key pair...\n";
 
@@ -53,7 +56,7 @@ chmod($publicKeyPath, 0644);
 
 echo "Private key: {$privateKeyPath}\n";
 echo "Public key:  {$publicKeyPath}\n";
-echo "\n⚠  Do NOT commit private.pem to version control!\n";
-echo "Commit public.pem to the registry so the forum can verify signatures.\n";
+echo "\n⚠  Do NOT commit registry.key to version control!\n";
+echo "Commit registry.pub to the registry so the forum can verify signatures.\n";
 
 exit(0);

@@ -1,0 +1,21 @@
+{
+    "id": "agora/theme-midnight",
+    "name": {
+        "en": "Theme Midnight",
+        "de": "Theme Midnight"
+    },
+    "version": "1.0.0",
+    "type": "theme",
+    "license": "MIT",
+    "bootstrap": "src/Extension.php",
+    "description": {
+        "en": "Dark midnight blue theme",
+        "de": "Dunkles Mitternacht-blau Thema"
+    },
+    "category": "appearance",
+    "icon": "moon",
+    "requires": {
+        "agora": "^1.0",
+        "php": ">=8.1"
+    }
+}
