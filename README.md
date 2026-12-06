@@ -1,7 +1,6 @@
 # Agora extensions
 
-> ⚠️ **Early beta.** Only `agora/auth-oidc` (OpenID Connect login) works today, and it has a known account-linking
-> issue (do not use `--auto-create` with an IdP where users choose their own email; see the docs). The flavors install their extension
+> ⚠️ **Early beta.** Only `agora/auth-oidc` (OpenID Connect login) works today. The flavors install their extension
 > sets, and everything else is a placeholder that installs but does nothing yet. The
 > [catalog](https://syntax-xxx.github.io/agora-extensions/) shows the status of every package.
 
