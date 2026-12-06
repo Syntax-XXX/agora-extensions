@@ -1,56 +1,31 @@
-# Agora Extension Registry — Static Host
+# Agora extensions
 
-This repository hosts the official Agora extensions as downloadable packages.
+> ⚠️ **Early beta / test version. Placeholders only - do not install these extensions on a real forum.**
+> Most extensions here are skeletons with hard-coded return values. In particular `agora/auth-oidc` does **not**
+> verify anything yet and would allow logins without authentication.
 
-## Registry API
+Official extensions, themes, language packs and flavors for [Agora](https://github.com/Syntax-XXX/agora), the
+modular PHP forum.
 
-The registry serves these endpoints at the repository root URL:
+When finished, `tools/build.php` packs every folder under `extensions/` into a zip, writes a registry index and
+signs it with Ed25519 (`tools/sign.php`). The result is published on GitHub Pages, and Agora installs and updates
+extensions from there via its setup wizard and admin area.
 
-| Endpoint | Returns |
+## Planned extensions
+
+OpenID Connect SSO, TOTP two-factor login, anti-spam, reactions, mentions, private messages, polls, solved answers,
+post voting, tags, bookmarks/watching, trust levels, badges, advanced search, link previews, drafts, wiki posts,
+email notifications/digests, RSS/SEO, API + webhooks, privacy-friendly statistics, announcements, PWA/push, LDAP,
+extra themes and flavors (Community, Support/Q&A, Intranet). See the core repository's
+[FORUM_SPEC.md](https://github.com/Syntax-XXX/agora/blob/master/FORUM_SPEC.md), section 4.
+
+## Status
+
+| Extension | State |
 |---|---|
-| `/registry.json` | JSON manifest of all extensions |
-| `/extensions/{id}/download` | Extension .zip file |
-| `/extensions/{id}/sha256` | SHA-256 hash of the .zip |
+| all | ❌ placeholder / stub, not functional |
+| registry tooling (`tools/`) | 🟡 first version, untested |
 
-## Structure
+## License
 
-```
-extensions/
-  agora/
-    auth-2fa/
-      extension.json
-      src/Extension.php
-      migrations/
-      ...
-    anti-spam/
-      ...
-    auth-oidc/
-      ...
-    reactions/
-      ...
-    mentions/
-      ...
-```
-
-## Building
-
-1. Create a signing key pair:
-   ```
-   php tools/keygen.php
-   ```
-
-2. Build an extension:
-   ```
-   php tools/build.php extensions/agora/reactions
-   ```
-
-3. Sign the extension:
-   ```
-   php tools/sign.php agora/reactions.zip
-   ```
-
-4. Move the .zip and .sig files to `public/extensions/agora/reactions/`
-
-## Deploying
-
-Push to `main`/`master` — the GitHub Pages workflow deploys to the `public/` directory.
+Not chosen yet. Until then, all rights reserved.
