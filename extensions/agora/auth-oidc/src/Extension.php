@@ -562,15 +562,18 @@ class Extension implements ExtensionInterface
             }
         }
 
-        // Check if email matches existing user (for account linking)
-        if ($email && $provider['auto_create']) {
+        // Never link an external identity to an existing local account by email (account takeover, REVIEW 34).
+        // Only store the email if it is verified and not already used by a local account.
+        $emailVerified = ($claims['email_verified'] ?? false) === true;
+        if ($email) {
             foreach ($users as $user) {
-                if (strtolower($user['email']) === strtolower($email)) {
-                    // Link this OIDC identity to existing user
-                    $links[$slug][$sub] = $user['id'];
-                    file_put_contents($oidcLinksFile, json_encode($links, JSON_PRETTY_PRINT));
-                    return $user;
+                if (strtolower((string)($user['email'] ?? '')) === strtolower($email)) {
+                    $email = '';
+                    break;
                 }
+            }
+            if (!$emailVerified) {
+                $email = '';
             }
         }
 
