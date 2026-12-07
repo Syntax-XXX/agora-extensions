@@ -5,325 +5,148 @@ namespace Moothold\auth_2fa\Extension;
 use Moothold\Extension\Api;
 use Moothold\Extension\ExtensionInterface;
 
+require_once __DIR__ . '/Totp.php';
+require_once __DIR__ . '/TwoFactorStore.php';
+
 class Extension implements ExtensionInterface
 {
+    private const MAX_TRIES = 5;
+
+    private static function h(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
+
+    /** Render $inner inside the forum chrome. */
+    private static function page(string $root, string $title, string $inner, int $status = 200): void
+    {
+        http_response_code($status);
+        $pageTitle = $title;
+        $lang = moothold_lang();
+        $viewSlots = [];
+        require $root . '/app/Views/_chrome_top.php';
+        echo '<div class="forum-layout"><main class="forum-main page-narrow" id="main"><h1>' . self::h($title) . '</h1>' . $inner . '</main></div>';
+        require $root . '/app/Views/_chrome_bottom.php';
+    }
+
+    private static function field(string $id, string $label, string $type = 'text', string $extra = ''): string
+    {
+        return '<div class="form-group"><label for="' . $id . '">' . $label . '</label><input type="' . $type . '" id="' . $id . '" name="' . $id . '" class="form-input" required ' . $extra . '></div>';
+    }
+
+    private static function codeForm(string $action, string $button, bool $withPassword = false): string
+    {
+        return '<form method="post" action="' . $action . '">' . csrf_field()
+            . ($withPassword ? self::field('password', 'Current password', 'password', 'autocomplete="current-password"') : '')
+            . self::field('code', 'Authentication code or backup code', 'text', 'autocomplete="one-time-code" inputmode="numeric"')
+            . '<div class="form-group"><button type="submit" class="btn btn-primary">' . $button . '</button></div></form>';
+    }
+
+    private static function pending(): ?array
+    {
+        $p = $_SESSION['pending_2fa'] ?? null;
+        if (!is_array($p) || time() - (int)($p['ts'] ?? 0) > 600) { unset($_SESSION['pending_2fa']); return null; }
+        return $p;
+    }
+
+    private static function user()
+    {
+        return \Moothold\Core\Auth\AuthManager::get_current_user();
+    }
+
+    private static function csrfOrDie(): void
+    {
+        if (!validate_csrf($_POST['csrf_token'] ?? '')) { http_response_code(403); echo 'Invalid CSRF token.'; exit; }
+    }
+
     public function register(Api $api): void
     {
-        // Redirect to 2FA verification on login
-        $api->addEvent('login.second_factor', function ($u = []) { 
+        $root = dirname(__DIR__, 4);
+
+        $api->addEvent('login.second_factor', function ($u = []) {
             return TwoFactorStore::isEnabled((int)($u['id'] ?? 0)) ? ['redirect' => '/2fa/verify'] : null;
         });
 
-        // Routes
-        $root = dirname(__DIR__, 4);
-        
-        // GET /2fa/verify
         $api->addRoute('GET', '/2fa/verify', function () use ($root) {
-            session_start();
-            $p = $_SESSION['pending_2fa'] ?? null;
-            if (!$p || time() - $p['ts'] > 600) {
-                unset($_SESSION['pending_2fa']);
-                header('Location: /login');
-                exit;
-            }
-            
-            $pageTitle = 'Enter 2FA Code';
-            $lang = moothold_lang();
-            $viewSlots = [];
-            require $root . '/app/Views/_chrome_top.php';
-            
-            echo "<div class="forum-layout">
-                <main class="forum-main page-narrow" id="main">
-                    <h1>Authentication code or backup code</h1>
-                    <form method="post" action="/2fa/verify">
-                        <div class="form-group">
-                            <label for="code">Authentication code or backup code</label>
-                            <input type="text" id="code" name="code" autocomplete="one-time-code" inputmode="numeric" class="form-input" required>
-                        </div>
-                        <div class="form-group">
-                            <button type="submit" class="btn btn-primary">Verify</button>
-                        </div>
-                    </form>
-                </main>
-            </div>";
-            require $root . '/app/Views/_chrome_bottom.php';
+            if (self::pending() === null) { header('Location: /login'); exit; }
+            self::page($root, 'Enter your authentication code', self::codeForm('/2fa/verify', 'Verify'));
         });
 
-        // POST /2fa/verify
         $api->addRoute('POST', '/2fa/verify', function () use ($root) {
-            session_start();
-            $p = $_SESSION['pending_2fa'] ?? null;
-            if (!$p || time() - $p['ts'] > 600) {
+            $p = self::pending();
+            if ($p === null) { header('Location: /login'); exit; }
+            self::csrfOrDie();
+            if (TwoFactorStore::verifyLogin((int)$p['user_id'], (string)($_POST['code'] ?? ''))) {
+                $u = \Moothold\Core\Auth\User::find((int)$p['user_id']);
                 unset($_SESSION['pending_2fa']);
-                header('Location: /login');
-                exit;
+                if ($u) {
+                    \Moothold\Core\Auth\AuthManager::login($u);
+                    header('Location: ' . ($p['next'] ?? '/'));
+                    exit;
+                }
+                header('Location: /login'); exit;
             }
-            
-            if (!validate_csrf($_POST['csrf_token'] ?? '')) {
-                http_response_code(403);
-                echo 'Invalid CSRF token.';
-                exit;
-            }
-            
-            if (TwoFactorStore::verifyLogin($p['user_id'], (string)($_POST['code'] ?? ''))) {
-                $u = \Moothold\Core\Auth\User::find($p['user_id']);
+            $_SESSION['pending_2fa']['tries'] = (int)($p['tries'] ?? 0) + 1;
+            if ($_SESSION['pending_2fa']['tries'] >= self::MAX_TRIES) {
                 unset($_SESSION['pending_2fa']);
-                \Moothold\Core\Auth\AuthManager::login($u);
-                header('Location: ' . $p['next']);
-                exit;
+                header('Location: /login'); exit;
             }
-            
-            $_SESSION['pending_2fa']['tries'] = (int)($_SESSION['pending_2fa']['tries'] ?? 0) + 1;
-            if ((int)($_SESSION['pending_2fa']['tries']) >= 5) {
-                unset($_SESSION['pending_2fa']);
-                header('Location: /login');
-                exit;
-            }
-            
-            http_response_code(422);
-            echo 'That code is not valid.';
-            require $root . '/app/Views/_chrome_top.php';
-            echo "<div class="forum-layout">
-                <main class="forum-main page-narrow" id="main">
-                    <h1>Authentication code or backup code</h1>
-                    <form method="post" action="/2fa/verify">
-                        <div class="form-group">
-                            <label for="code">Authentication code or backup code</label>
-                            <input type="text" id="code" name="code" autocomplete="one-time-code" inputmode="numeric" class="form-input" required>
-                        </div>
-                        <div class="form-group">
-                            <button type="submit" class="btn btn-primary">Verify</button>
-                        </div>
-                    </form>
-                </main>
-            </div>";
-            require $root . '/app/Views/_chrome_bottom.php';
+            self::page($root, 'Enter your authentication code', '<p class="alert alert-danger" role="alert">That code is not valid.</p>' . self::codeForm('/2fa/verify', 'Verify'), 422);
         });
 
-        // GET /settings/2fa
         $api->addRoute('GET', '/settings/2fa', function () use ($root) {
-            $u = \Moothold\Core\Auth\AuthManager::get_current_user();
-            if (!$u) {
-                header('Location: /login');
-                exit;
-            }
-            
-            $pageTitle = 'Two-factor Authentication';
-            $lang = moothold_lang();
-            $viewSlots = [];
-            require $root . '/app/Views/_chrome_top.php';
-            
-            if (TwoFactorStore::isEnabled($u->id)) {
-                echo "<div class="forum-layout">
-                    <main class="forum-main page-narrow" id="main">
-                        <h1>Two-factor authentication is ON</h1>
-                        <p>You have two-factor authentication enabled.</p>
-                        <form method="post" action="/settings/2fa/disable">
-                            <div class="form-group">
-                                <label for="password">Current password</label>
-                                <input type="password" id="password" name="password" class="form-input" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="code">Verification code</label>
-                                <input type="text" id="code" name="code" autocomplete="one-time-code" inputmode="numeric" class="form-input" required>
-                            </div>
-                            <div class="form-group">
-                                <button type="submit" class="btn btn-primary">Disable</button>
-                            </div>
-                        </form>
-                    </main>
-                </div>";
+            $u = self::user();
+            if (!$u) { header('Location: /login'); exit; }
+            if (TwoFactorStore::isEnabled((int)$u->id)) {
+                self::page($root, 'Two-factor authentication is on',
+                    '<p>To turn it off, confirm with your password and a current code.</p>' . self::codeForm('/settings/2fa/disable', 'Disable two-factor', true));
             } else {
-                echo "<div class="forum-layout">
-                    <main class="forum-main page-narrow" id="main">
-                        <h1>Two-factor authentication</h1>
-                        <p>Enable two-factor authentication for an extra layer of security.</p>
-                        <form method="post" action="/settings/2fa/begin">
-                            <div class="form-group">
-                                <button type="submit" class="btn btn-primary">Begin setup</button>
-                            </div>
-                        </form>
-                    </main>
-                </div>";
+                self::page($root, 'Two-factor authentication',
+                    '<p>Protect your account with a one-time code from an authenticator app.</p><form method="post" action="/settings/2fa/begin">' . csrf_field()
+                    . '<button type="submit" class="btn btn-primary">Begin setup</button></form>');
             }
-            require $root . '/app/Views/_chrome_bottom.php';
         });
 
-        // POST /settings/2fa/begin
         $api->addRoute('POST', '/settings/2fa/begin', function () use ($root) {
-            // Login and CSRF check
-            $u = \Moothold\Core\Auth\AuthManager::get_current_user();
-            if (!$u) {
-                header('Location: /login');
-                exit;
-            }
-            
-            if (!validate_csrf($_POST['csrf_token'] ?? '')) {
-                http_response_code(403);
-                echo 'Invalid CSRF token.';
-                exit;
-            }
-            
-            try {
-                $secret = TwoFactorStore::begin($u->id);
-            } catch (\RuntimeException $e) {
-                header('Location: /settings/2fa');
-                exit;
-            }
-            
-            $pageTitle = '2FA Setup';
-            $lang = moothold_lang();
-            $viewSlots = [];
-            require $root . '/app/Views/_chrome_top.php';
-            
-            echo "<div class="forum-layout">
-                <main class="forum-main page-narrow" id="main">
-                    <h1>Setup 2FA</h1>
-                    <p>Copy the following secret key and add it to your authenticator app.</p>
-                    <div class="form-group">
-                        <code>{$secret}</code>
-                    </div>
-                    <div class="form-group">
-                        <code>otpauth://totp/Moothold:{$u->username}?secret={$secret}&issuer=Moothold</code>
-                    </div>
-                    <p>Enter the 6-digit code from your authenticator app to confirm.</p>
-                    <form method="post" action="/settings/2fa/enable">
-                        <div class="form-group">
-                            <label for="code">Verification code</label>
-                            <input type="text" id="code" name="code" autocomplete="one-time-code" inputmode="numeric" class="form-input" required>
-                        </div>
-                        <div class="form-group">
-                            <button type="submit" class="btn btn-primary">Confirm</button>
-                        </div>
-                    </form>
-                </main>
-            </div>";
-            require $root . '/app/Views/_chrome_bottom.php';
+            $u = self::user();
+            if (!$u) { header('Location: /login'); exit; }
+            self::csrfOrDie();
+            try { $secret = TwoFactorStore::begin((int)$u->id); } catch (\RuntimeException $e) { header('Location: /settings/2fa'); exit; }
+            $uri = Totp::uri($secret, (string)$u->username, 'Moothold');
+            self::page($root, 'Set up two-factor authentication',
+                '<p>Add this key to your authenticator app (or open <a href="' . self::h($uri) . '">the setup link</a>):</p><p><code>' . self::h($secret) . '</code></p>'
+                . '<form method="post" action="/settings/2fa/enable">' . csrf_field()
+                . self::field('code', 'Code from the app', 'text', 'autocomplete="one-time-code" inputmode="numeric"')
+                . '<div class="form-group"><button type="submit" class="btn btn-primary">Turn on</button></div></form>');
         });
 
-        // POST /settings/2fa/enable
         $api->addRoute('POST', '/settings/2fa/enable', function () use ($root) {
-            $u = \Moothold\Core\Auth\AuthManager::get_current_user();
-            if (!$u) {
-                header('Location: /login');
-                exit;
+            $u = self::user();
+            if (!$u) { header('Location: /login'); exit; }
+            self::csrfOrDie();
+            $codes = TwoFactorStore::enable((int)$u->id, (string)($_POST['code'] ?? ''));
+            if ($codes === null) {
+                $secret = (string)TwoFactorStore::secret((int)$u->id);
+                self::page($root, 'Set up two-factor authentication',
+                    '<p class="alert alert-danger" role="alert">That code is not valid. Try the next code.</p><p><code>' . self::h($secret) . '</code></p>'
+                    . '<form method="post" action="/settings/2fa/enable">' . csrf_field()
+                    . self::field('code', 'Code from the app', 'text', 'autocomplete="one-time-code" inputmode="numeric"')
+                    . '<div class="form-group"><button type="submit" class="btn btn-primary">Turn on</button></div></form>', 422);
+                return;
             }
-            
-            if (!validate_csrf($_POST['csrf_token'] ?? '')) {
-                http_response_code(403);
-                echo 'Invalid CSRF token.';
-                exit;
-            }
-            
-            $codes = TwoFactorStore::enable($u->id, (string)($_POST['code'] ?? ''));
-            if (!$codes) {
-                http_response_code(422);
-                echo 'That code is not valid.';
-                require $root . '/app/Views/_chrome_top.php';
-                echo "<div class="forum-layout">
-                    <main class="forum-main page-narrow" id="main">
-                        <h1>Setup 2FA</h1>
-                        <p>Enter the 6-digit code from your authenticator app to confirm.</p>
-                        <form method="post" action="/settings/2fa/enable">
-                            <div class="form-group">
-                                <label for="code">Verification code</label>
-                                <input type="text" id="code" name="code" autocomplete="one-time-code" inputmode="numeric" class="form-input" required>
-                            </div>
-                            <div class="form-group">
-                                <button type="submit" class="btn btn-primary">Confirm</button>
-                            </div>
-                        </form>
-                    </main>
-                </div>";
-                require $root . '/app/Views/_chrome_bottom.php';
-                exit;
-            }
-            
-            $pageTitle = '2FA Setup Complete';
-            $lang = moothold_lang();
-            $viewSlots = [];
-            require $root . '/app/Views/_chrome_top.php';
-            
-            echo "<div class="forum-layout">
-                <main class="forum-main page-narrow" id="main">
-                    <h1>2FA Setup Complete</h1>
-                    <p>Your two-factor authentication has been successfully enabled.</p>
-                    <pre>" . implode("\n", $codes) . "</pre>
-                    <p class="warning">Store these codes safely. They are shown only once.</p>
-                </main>
-            </div>";
-            require $root . '/app/Views/_chrome_bottom.php';
+            $list = '';
+            foreach ($codes as $c) { $list .= '<li><code>' . self::h($c) . '</code></li>'; }
+            self::page($root, 'Two-factor authentication is on',
+                '<p>Save these backup codes now. Each works once and they are not shown again.</p><ul>' . $list . '</ul>');
         });
 
-        // POST /settings/2fa/disable
         $api->addRoute('POST', '/settings/2fa/disable', function () use ($root) {
-            $u = \Moothold\Core\Auth\AuthManager::get_current_user();
-            if (!$u) {
-                header('Location: /login');
-                exit;
+            $u = self::user();
+            if (!$u) { header('Location: /login'); exit; }
+            self::csrfOrDie();
+            if (!$u->verifyPassword((string)($_POST['password'] ?? '')) || !TwoFactorStore::verifyLogin((int)$u->id, (string)($_POST['code'] ?? ''))) {
+                self::page($root, 'Two-factor authentication is on',
+                    '<p class="alert alert-danger" role="alert">Password or code is wrong.</p>' . self::codeForm('/settings/2fa/disable', 'Disable two-factor', true), 422);
+                return;
             }
-            
-            if (!validate_csrf($_POST['csrf_token'] ?? '')) {
-                http_response_code(403);
-                echo 'Invalid CSRF token.';
-                exit;
-            }
-            
-            if (!$u->verifyPassword((string)$_POST['password'])) {
-                http_response_code(422);
-                echo 'Password or code is wrong.';
-                require $root . '/app/Views/_chrome_top.php';
-                echo "<div class="forum-layout">
-                    <main class="forum-main page-narrow" id="main">
-                        <h1>Two-factor authentication</h1>
-                        <p>Enter your password and verification code to disable 2FA.</p>
-                        <form method="post" action="/settings/2fa/disable">
-                            <div class="form-group">
-                                <label for="password">Current password</label>
-                                <input type="password" id="password" name="password" class="form-input" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="code">Verification code</label>
-                                <input type="text" id="code" name="code" autocomplete="one-time-code" inputmode="numeric" class="form-input" required>
-                            </div>
-                            <div class="form-group">
-                                <button type="submit" class="btn btn-primary">Disable</button>
-                            </div>
-                        </form>
-                    </main>
-                </div>";
-                require $root . '/app/Views/_chrome_bottom.php';
-                exit;
-            }
-            
-            if (!TwoFactorStore::verifyLogin($u->id, (string)($_POST['code'] ?? ''))) {
-                http_response_code(422);
-                echo 'Password or code is wrong.';
-                require $root . '/app/Views/_chrome_top.php';
-                echo "<div class="forum-layout">
-                    <main class="forum-main page-narrow" id="main">
-                        <h1>Two-factor authentication</h1>
-                        <p>Enter your password and verification code to disable 2FA.</p>
-                        <form method="post" action="/settings/2fa/disable">
-                            <div class="form-group">
-                                <label for="password">Current password</label>
-                                <input type="password" id="password" name="password" class="form-input" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="code">Verification code</label>
-                                <input type="text" id="code" name="code" autocomplete="one-time-code" inputmode="numeric" class="form-input" required>
-                            </div>
-                            <div class="form-group">
-                                <button type="submit" class="btn btn-primary">Disable</button>
-                            </div>
-                        </form>
-                    </main>
-                </div>";
-                require $root . '/app/Views/_chrome_bottom.php';
-                exit;
-            }
-            
-            TwoFactorStore::disable($u->id);
+            TwoFactorStore::disable((int)$u->id);
             header('Location: /settings/2fa');
             exit;
         });
@@ -334,6 +157,3 @@ class Extension implements ExtensionInterface
     public function onDisable(): void {}
     public function onUninstall(): void {}
 }
-
-require_once __DIR__.'/Totp.php';
-require_once __DIR__.'/TwoFactorStore.php';
