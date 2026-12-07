@@ -4,16 +4,12 @@ namespace Moothold\anti_spam\Extension;
 
 use Moothold\Extension\Api;
 use Moothold\Extension\ExtensionInterface;
-use Moothold\Extension\MigrationRunner;
-use RuntimeException;
 
-/**
- * Moothold Anti-Spam Extension
- * Multiple spam prevention layers: registration question, honeypot field,
- * word filter, and stopforumspam API integration.
- */
 class Extension implements ExtensionInterface
 {
+    public const FLOOD_SECONDS = 15;
+    public const MAX_LINKS = 5;
+
     private string $basePath;
 
     public function __construct()
@@ -26,98 +22,108 @@ class Extension implements ExtensionInterface
      */
     public function register(Api $api): void
     {
-        // Registration question routes
-        $api->addRoute('GET', '/spam/check-question', function ($matches) {
-            return $this->handleRegistrationQuestion();
+        // Register event listener for post validation
+        $api->addEvent('post.validate', function ($text = '', $user = []) {
+            return $this->validate((string)$text, (array)$user);
         });
-
-        // Register event listeners
-        $api->addEvent('user.register', function ($user) {
-            return $this->onUserRegister($user);
-        });
-
-        $api->addEvent('post.sending', function ($post) {
-            return $this->onPostSending($post);
-        });
-
-        // Register permissions
-        $api->addPermission('bypass_spam', 'Bypass anti-spam checks');
-
-        // Register assets
-        $api->addAssets('css', '/assets/css/anti-spam.css');
-        $api->addAssets('js', '/assets/js/anti-spam.js');
     }
 
-    private function handleRegistrationQuestion(): array
+    public function validate(string $text, array $user): string
     {
-        return ['question' => 'What is 2 + 2?', 'answer' => '4'];
-    }
-
-    private function onUserRegister(array $user): array
-    {
-        // Check honeypot field (should be empty for real users)
-        $honeypot = $user['_honeypot'] ?? '';
-        if ($honeypot !== '') {
-            throw new RuntimeException('Bot detected via honeypot field');
+        // Skip spam checks for admins and moderators
+        if (in_array($user['role'] ?? '', ['admin', 'moderator'], true)) {
+            return '';
         }
 
-        // Check word filter for bad words
-        $content = $user['username'] ?? '';
-        if ($this->checkWordFilter($content)) {
-            throw new RuntimeException('Content blocked by word filter');
+        try {
+            // 1. Load config once at the start of validate()
+            $cfgFile = (defined('MOOTHOLD_ROOT') ? MOOTHOLD_ROOT : getcwd()) . '/storage/config/anti-spam.json';
+            $config = is_file($cfgFile) ? (json_decode((string)file_get_contents($cfgFile), true) ?: []) : [];
+            $floodSeconds = (int)($config['flood_seconds'] ?? self::FLOOD_SECONDS);
+            $maxLinks = (int)($config['max_links'] ?? self::MAX_LINKS);
+            $blockedDomains = (array)($config['blocked_domains'] ?? []);
+
+            // 2. Flood check: user posting too fast
+            $rows = \Moothold\Core\Database::getInstance()->select('posts', [], ['user_id' => (int)$user['id']]);
+            $latestPostTime = 0;
+            foreach ($rows as $r) {
+                $timestamp = strtotime($r['created_at'] ?? '');
+                if ($timestamp > $latestPostTime) {
+                    $latestPostTime = $timestamp;
+                }
+            }
+            $timeSinceLastPost = time() - $latestPostTime;
+            if ($timeSinceLastPost < $floodSeconds && (int)($user['post_count'] ?? 0) < 20) {
+                return 'You are posting too fast. Please wait a few seconds.';
+            }
+
+            // 3. Skip flood check if user has no posts
+            if ($latestPostTime === 0) {
+                // Proceed to link and domain checks
+            }
+
+            // 4. Duplicate check: identical content in last 600 seconds
+            $timeThreshold = time() - 600;
+            $rows = \Moothold\Core\Database::getInstance()->select('posts', [], ['user_id' => (int)$user['id']]);
+            $duplicateFound = false;
+            foreach ($rows as $r) {
+                $timestamp = strtotime($r['created_at'] ?? '');
+                if ($timestamp < $timeThreshold) {
+                    continue;
+                }
+                if (trim($r['content']) === trim($text)) {
+                    $duplicateFound = true;
+                    break;
+                }
+            }
+            if ($duplicateFound) {
+                return 'This post is a duplicate of a previous one.';
+            }
+
+            // 5. Link count check
+            $linkCount = self::linkCount($text);
+            if ($linkCount > $maxLinks) {
+                return 'Too many links in one post.';
+            }
+
+            // 6. Blocked domains check
+            if ($blockedDomains) {
+                $domain = self::blockedDomain($text, $blockedDomains);
+                if ($domain) {
+                    return 'Links to ' . $domain . ' are not allowed.';
+                }
+            }
+
+            return '';
+        } catch (\Throwable $e) {
+            return '';
         }
-
-        // Check stopforumspam API
-        $this->checkStopforumspam($user['ip'] ?? '');
-
-        return $user;
     }
 
-    private function onPostSending(array $post): array
+    public static function linkCount(string $text): int
     {
-        // Word filter for post content
-        $content = $post['content'] ?? '';
-        if ($this->checkWordFilter($content)) {
-            throw new RuntimeException('Post content blocked by anti-spam word filter');
-        }
-        return $post;
+        return preg_match_all('~https?://~i', $text);
     }
 
-    private function checkWordFilter(string $content): bool
+    public static function blockedDomain(string $text, array $blocked): ?string
     {
-        // Simple word filter check
-        $badWords = ['spam', 'scam', 'fake'];
-        $lower = strtolower($content);
-        foreach ($badWords as $word) {
-            if (strpos($lower, $word) !== false) {
-                return true;
+        $text = trim($text);
+        $matches = [];
+        preg_match_all('~https?://[^\s/<>"\')]+~i', $text, $matches);
+        foreach ($matches[0] as $url) {
+            $host = strtolower((string)parse_url($url, PHP_URL_HOST));
+            foreach ($blocked as $d) {
+                $d = strtolower($d);
+                if ($host === $d || str_ends_with($host, '.' . $d)) {
+                    return $d;
+                }
             }
         }
-        return false;
+        return null;
     }
 
-    private function checkStopforumspam(string $ip): bool
-    {
-        // Check against stopforumspam.com API
-        return false; // Not detected
-    }
-
-    public function boot(): void
-    {
-    }
-
-    public function onEnable(): void
-    {
-        $extensionPath = __DIR__ . '/..';
-        $migrationRunner = new MigrationRunner('moothold/anti-spam', $extensionPath, $this->basePath);
-        $migrationRunner->migrateUp();
-    }
-
-    public function onDisable(): void
-    {
-    }
-
-    public function onUninstall(): void
-    {
-    }
+    public function boot(): void {}
+    public function onEnable(): void {}
+    public function onDisable(): void {}
+    public function onUninstall(): void {}
 }

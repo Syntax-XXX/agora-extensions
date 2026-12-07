@@ -6,6 +6,7 @@
     "moothold/flavor-community": "preview",
     "moothold/flavor-support": "preview",
     "moothold/flavor-intranet": "preview",
-    "moothold/mentions": "beta"
+    "moothold/mentions": "beta",
+    "moothold/anti-spam": "beta"
   }
 }
