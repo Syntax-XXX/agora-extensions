@@ -106,6 +106,17 @@ if (!is_dir($extensionsRoot)) {
     exit(1);
 }
 
+// Load stability levels
+$stabilityPath = __DIR__ . '/stability.json';
+$stability = ['default' => 'placeholder', 'levels' => []];
+if (is_file($stabilityPath)) {
+    $stabilityData = json_decode(file_get_contents($stabilityPath), true);
+    if (is_array($stabilityData)) {
+        $stability['default'] = $stabilityData['default'] ?? 'placeholder';
+        $stability['levels'] = $stabilityData['levels'] ?? [];
+    }
+}
+
 $packagesDir = $output . '/packages';
 if (!is_dir($packagesDir)) {
     mkdir($packagesDir, 0755, true);
@@ -167,6 +178,9 @@ foreach ($vendors as $vendor) {
         $size = filesize($zipPath);
         $downloadUrl = rtrim($baseUrl, '/') . '/packages/' . $extId . '/' . basename($zipPath);
 
+        // Determine stability level
+        $stabilityLevel = $stability['levels'][$extId] ?? $stability['default'];
+
         $packageEntry = [
             'id' => $extId,
             'type' => $type,
@@ -181,6 +195,7 @@ foreach ($vendors as $vendor) {
             'category' => $manifest['category'] ?? '',
             'icon' => $manifest['icon'] ?? '',
             'license' => $manifest['license'] ?? 'MIT',
+            'stability' => $stabilityLevel,
         ];
 
         if ($type === 'flavor') {
