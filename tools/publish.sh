@@ -31,7 +31,7 @@ trap 'rm -rf "$WORK"' EXIT
 git -C "$ROOT" archive HEAD | tar -x -C "$WORK"
 DIST="$WORK/dist"
 
-( cd "$WORK" && php tools/build.php --all --base-url "$BASE_URL" --output "$DIST" )
+( cd "$WORK" && php tools/build.php --all --base-url "$BASE_URL" --output "$DIST" ${CORE_DIR:+--core-dir "$CORE_DIR"} )
 ( cd "$WORK" && php tools/sign.php "$DIST/index.json" --key-file "$KEY" )
 ( cd "$WORK" && php tools/catalog.php "$DIST/index.json" --stability tools/stability.json \
       --registry-url "$BASE_URL" --pubkey keys/registry.pub --output "$DIST/index.html" )

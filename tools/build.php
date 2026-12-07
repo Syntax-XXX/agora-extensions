@@ -31,6 +31,7 @@ $buildAll = false;
 $extDir = null;
 $output = null;
 $baseUrl = null;
+$coreDir = null;
 
 $i = 1;
 while ($i < count($argv)) {
@@ -45,6 +46,10 @@ while ($i < count($argv)) {
             break;
         case '--base-url':
             $baseUrl = $argv[$i + 1];
+            $i += 2;
+            break;
+        case '--core-dir':
+            $coreDir = $argv[$i + 1];
             $i += 2;
             break;
         default:
@@ -205,6 +210,12 @@ foreach ($vendors as $vendor) {
         $index['packages'][] = $packageEntry;
         echo "Built: {$extId} v{$version} ({$hash})\n";
     }
+}
+
+// Core release (optional)
+if ($coreDir !== null) {
+    require_once __DIR__ . '/core-package.php';
+    $index['core'] = build_core_package($coreDir, $output, $baseUrl);
 }
 
 // Write index.json
