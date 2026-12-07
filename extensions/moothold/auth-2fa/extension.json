@@ -13,5 +13,11 @@
     "category": "security",
     "icon": "shield",
     "license": "MIT",
+    "stability": "beta",
+    "status": "real",
+    "description": {
+        "en": "Time-based one-time password (TOTP) second factor with backup codes",
+        "de": "Zeitbasierte Einmal-Passwörter (TOTP) als zweiter Faktor mit Wiederherstellungscodes"
+    },
     "bootstrap": "src/Extension.php"
 }

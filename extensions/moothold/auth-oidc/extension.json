@@ -13,5 +13,11 @@
     "category": "security",
     "icon": "key",
     "license": "MIT",
+    "stability": "beta",
+    "status": "real",
+    "description": {
+        "en": "Single sign-on via OpenID Connect (PKCE flow, JWKS verification)",
+        "de": "Single Sign-On via OpenID Connect (PKCE-Flow, JWKS-Verifizierung)"
+    },
     "bootstrap": "src/Extension.php"
 }

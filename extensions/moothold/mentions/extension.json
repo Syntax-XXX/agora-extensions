@@ -13,5 +13,11 @@
     "category": "engagement",
     "icon": "at",
     "license": "MIT",
+    "stability": "beta",
+    "status": "real",
+    "description": {
+        "en": "Mention users with @username in posts; triggers notifications",
+        "de": "Erwähne Nutzer mit @username in Beiträgen; löst Benachrichtigungen aus"
+    },
     "bootstrap": "src/Extension.php"
 }

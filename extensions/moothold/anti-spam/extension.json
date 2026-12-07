@@ -13,5 +13,11 @@
     "category": "security",
     "icon": "ban",
     "license": "MIT",
+    "stability": "beta",
+    "status": "real",
+    "description": {
+        "en": "Honeypot field, word filter, link count limit, and stopforumspam integration",
+        "de": "Honeypot-Feld, Wortfilter, Link-Limit und StopForumSpam-Integration"
+    },
     "bootstrap": "src/Extension.php"
 }

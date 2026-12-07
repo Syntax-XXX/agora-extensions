@@ -13,5 +13,11 @@
     "category": "engagement",
     "icon": "smile",
     "license": "MIT",
+    "stability": "beta",
+    "status": "real",
+    "description": {
+        "en": "Post reactions (like, laugh, heart, etc.) with count display and user lists",
+        "de": "Beitragsreaktionen (Daumen hoch, Lachen, Herz etc.) mit Anzeige und Nutzerliste"
+    },
     "bootstrap": "src/Extension.php"
 }

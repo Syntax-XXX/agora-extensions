@@ -2,11 +2,13 @@
   "_comment": "Status shown in the public catalog. Levels: stable, beta, preview, placeholder. Unlisted packages use 'default'. Raise a package's level only when it really works and has tests.",
   "default": "placeholder",
   "levels": {
+    "moothold/auth-2fa": "beta",
     "moothold/auth-oidc": "beta",
     "moothold/flavor-community": "preview",
     "moothold/flavor-support": "preview",
     "moothold/flavor-intranet": "preview",
     "moothold/mentions": "beta",
-    "moothold/anti-spam": "beta"
+    "moothold/anti-spam": "beta",
+    "moothold/reactions": "beta"
   }
 }
