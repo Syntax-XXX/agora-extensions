@@ -101,7 +101,11 @@ class Extension implements ExtensionInterface
     private function getProvider(string $slug): ?array
     {
         $providers = $this->loadProviders();
-        return $providers[$slug] ?? null;
+        $p = $providers[$slug] ?? null;
+        if (!is_array($p)) { return null; }
+        $p['slug'] = $slug;
+        $p['auto_create'] = $p['auto_create'] ?? true;
+        return $p;
     }
 
     /**
@@ -251,9 +255,9 @@ class Extension implements ExtensionInterface
         if (session_status() === PHP_SESSION_NONE) {
             session_start();
         }
-        $_SESSION['moothold_user_id'] = $user['id'];
-        $_SESSION['moothold_username'] = $user['username'];
-        $_SESSION['moothold_role'] = $user['role'];
+        $__u = \Moothold\Core\Auth\User::find((int)$user['id']);
+        if (!$__u) { http_response_code(500); return ['error' => 'Failed to load user']; }
+        \Moothold\Core\Auth\AuthManager::login($__u);
 
         // Clean up flow
         unset($_SESSION['oidc_flow'][$slug]);
