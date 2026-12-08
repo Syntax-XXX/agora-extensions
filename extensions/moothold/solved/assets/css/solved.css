@@ -1,0 +1,32 @@
+.solved-form {
+  display: inline;
+}
+
+.solved-btn {
+  inherit;
+}
+
+.solved-badge {
+  display: inline-flex;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius, 6px);
+  background: color-mix(in srgb, var(--success, #1f7a4d) 15%, transparent);
+  color: var(--success, #1f7a4d);
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin: 0.5rem 0 0.25rem;
+}
+
+.solved-answer {
+  border-left: 4px solid var(--success, #1f7a4d);
+  background: var(--surface-2, #f4f4f4);
+  padding: 0.75rem 1rem;
+  margin: 0 0 1rem;
+  border-radius: var(--radius, 6px);
+}
+
+.solved-list {
+  max-width: 48rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}

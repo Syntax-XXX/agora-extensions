@@ -1,0 +1,1 @@
+// moothold/solved: no client script needed

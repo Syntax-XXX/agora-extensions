@@ -5,107 +5,211 @@ namespace Moothold\solved\Extension;
 use Moothold\Extension\Api;
 use Moothold\Extension\ExtensionInterface;
 use Moothold\Extension\MigrationRunner;
-use RuntimeException;
 
 class Extension implements ExtensionInterface
 {
-    /**
-     * @var string
-     */
-    private $basePath;
+    private string $basePath;
 
-    /**
-     * Constructor
-     */
     public function __construct()
     {
         $this->basePath = __DIR__ . '/../../..';
     }
 
-    /**
-     * Register routes, events, permissions, and assets
-     */
     public function register(Api $api): void
     {
-        // Register routes
-        $api->addRoute('POST', '/solved/{post_id}/mark', [$this, 'markSolution']);
-        $api->addRoute('POST', '/solved/{post_id}/unmark', [$this, 'unmarkSolution']);
-        $api->addRoute('GET', '/threads?filter=solved', [$this, 'solvedThreads']);
+        require_once __DIR__ . '/SolvedStore.php';
+        require_once __DIR__ . '/SolvedView.php';
 
-        // Register events
-        $api->addEvent('solution_marked', [$this, 'onSolutionMarked']);
+        $api->addRoute('POST', '/solved/{post_id}/mark', fn($m) => $this->mark((string)$m['post_id']));
+        $api->addRoute('POST', '/solved/{post_id}/unmark', fn($m) => $this->unmark((string)$m['post_id']));
+        $api->addRoute('GET', '/solved', fn() => $this->listSolved());
 
-        // Register permissions
+        $api->addEvent('post.rendering', function ($post) {
+            try {
+                $threadId = (int)($post['thread_id'] ?? 0);
+                $thread = SolvedStore::forThread($threadId);
+                if ($thread === null) {
+                    return [];
+                }
+                $postId = (int)($thread['post_id'] ?? 0);
+                if ($postId === $post['id']) {
+                    return ['ext_after_html' => SolvedView::badge()];
+                }
+
+                $canMark = $this->canMark($thread);
+                if ($canMark && $post['id'] !== $thread['post_id'] && $this->uid() > 0) {
+                    return [
+                        'ext_after_html' => SolvedView::markButton(
+                            $post['id'], 
+                            \csrf_token(), 
+                            $postId === $post['id']
+                        )
+                    ];
+                }
+                return [];
+            } catch (\Throwable $e) {
+                return [];
+            }
+        });
+
+        $api->addEvent('thread.blocks', function ($thread) {
+            $solution = SolvedStore::forThread((int)$thread['id']);
+            if ($solution === null) {
+                return '';
+            }
+            return SolvedView::banner(
+                (int)$thread['id'],
+                (int)$solution['post_id'],
+                \Moothold\Core\Auth\User::findUserById((int)$solution['user_id'])->username ?? 'Unknown',
+                \strip_tags($solution['body'] ?? $solution['content'] ?? '')
+            );
+        });
+
         $api->addPermission('mark_solution', 'Mark a solution');
-        $api->addPermission('unmark_solution', 'Unmark a solution');
-
-        // Register assets
         $api->addAssets('css', '/assets/css/solved.css');
-        $api->addAssets('js', '/assets/js/solved.js');
     }
 
-    /**
-     * Boot the extension
-     */
     public function boot(): void
     {
     }
 
-    /**
-     * Called when the extension is enabled
-     */
     public function onEnable(): void
     {
-        $migrationRunner = new MigrationRunner(
-            'moothold/solved',
-            $this->basePath,
-            $this->basePath
-        );
+        $migrationRunner = new MigrationRunner('moothold/solved', __DIR__ . '/..', $this->basePath);
         $migrationRunner->migrateUp();
     }
 
-    /**
-     * Called when the extension is disabled
-     */
     public function onDisable(): void
     {
     }
 
-    /**
-     * Called when the extension is uninstalled
-     */
     public function onUninstall(): void
     {
     }
 
-    /**
-     * Mark a solution handler
-     */
-    public function markSolution(array $params): array
+    private function uid(): int
     {
-        return ['status' => 'success', 'message' => 'Solution marked'];
+        if (session_status() === PHP_SESSION_NONE) {
+            @session_start();
+        }
+        return (int)($_SESSION['moothold_user_id'] ?? 0);
     }
 
-    /**
-     * Unmark a solution handler
-     */
-    public function unmarkSolution(array $params): array
+    private function canMark(array $thread): bool
     {
-        return ['status' => 'success', 'message' => 'Solution unmarked'];
+        $uid = $this->uid();
+        if ($uid <= 0) {
+            return false;
+        }
+        $threadId = (int)($thread['thread_id'] ?? 0);
+        $postId = (int)($thread['post_id'] ?? 0);
+        if ($threadId <= 0 || $postId <= 0) {
+            return false;
+        }
+        return $uid === $thread['user_id'] || (function_exists('user_can') && user_can('moderate_posts')) || \Moothold\Core\Auth\AuthManager::is_admin();
     }
 
-    /**
-     * Solved threads handler
-     */
-    public function solvedThreads(array $params): array
+    private function mark(string $post_id): ?array
     {
-        return ['status' => 'success', 'threads' => []];
+        $this->guard();
+        $post = SolvedStore::postRow((int)$post_id);
+        if (!$post) {
+            http_response_code(404);
+            return ['error' => 'Post not found'];
+        }
+        $thread = SolvedStore::threadRow($post['thread_id']);
+        if (!$thread) {
+            http_response_code(404);
+            return ['error' => 'Thread not found'];
+        }
+
+        if (!$this->canMark($thread)) {
+            http_response_code(403);
+            return ['error' => 'Not allowed'];
+        }
+
+        $firstPost = SolvedStore::firstPostInThread($post['thread_id']);
+        if ($firstPost && $firstPost['id'] === $post['id']) {
+            http_response_code(400);
+            return ['error' => 'The first post cannot be the solution'];
+        }
+
+        SolvedStore::mark($thread['id'], $post['id'], $this->uid());
+        return $this->respond(200, ['ok' => true, 'post_id' => $post['id']], $post['thread_id']);
     }
 
-    /**
-     * Solution marked event handler
-     */
-    public function onSolutionMarked(array $data): void
+    private function unmark(string $post_id): ?array
     {
+        $this->guard();
+        $post = SolvedStore::postRow((int)$post_id);
+        if (!$post) {
+            http_response_code(404);
+            return ['error' => 'Post not found'];
+        }
+        $thread = SolvedStore::threadRow($post['thread_id']);
+        if (!$thread) {
+            http_response_code(404);
+            return ['error' => 'Thread not found'];
+        }
+
+        if (!SolvedStore::isSolution($post['thread_id'], $post['id'])) {
+            http_response_code(404);
+            return ['error' => 'Solution not found'];
+        }
+
+        SolvedStore::unmark($thread['id']);
+        return $this->respond(200, ['ok' => true], $post['thread_id']);
+    }
+
+    private function listSolved(): ?array
+    {
+        $threadIds = SolvedStore::solvedThreadIds();
+        $threads = [];
+        foreach ($threadIds as $threadId) {
+            $thread = SolvedStore::threadRow($threadId);
+            if ($thread) {
+                $threads[] = [
+                    'id' => $thread['id'],
+                    'title' => $thread['title']
+                ];
+            }
+        }
+
+        if ($this->wantsJson()) {
+            return ['threads' => $threads];
+        }
+        return SolvedView::listPage($threads);
+    }
+
+    private function wantsJson(): bool
+    {
+        return $_SERVER['HTTP_ACCEPT'] ?? '' === 'application/json' || ilter_input(INPUT_SERVER, 'HTTP_ACCEPT', FILTER_SANITIZE_STRING) === 'application/json';
+    }
+
+    private function respond(int $code, array $data, ?int $threadId = null): array
+    {
+        http_response_code($code);
+        if ($threadId !== null) {
+            if ($this->wantsJson()) {
+                return ['ok' => true, 'post_id' => $data['post_id'] ?? 0];
+            } else {
+                header('Location: /t/' . $threadId . '#solution');
+                return null;
+            }
+        }
+        return ['ok' => true];
+    }
+
+    private function guard(): void
+    {
+        $uid = $this->uid();
+        if ($uid <= 0) {
+            http_response_code(401);
+            return;
+        }
+        if (!\validate_csrf()) {
+            http_response_code(403);
+            return;
+        }
     }
 }
