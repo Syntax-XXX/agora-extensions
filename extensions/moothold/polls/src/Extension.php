@@ -34,6 +34,7 @@ class Extension implements ExtensionInterface
         });
 
         $api->addPermission('create_poll', 'Create polls');
+        $api->addAssets('css', '/assets/css/polls.css');
     }
 
     public function boot(): void
