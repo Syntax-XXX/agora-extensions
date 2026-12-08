@@ -1,0 +1,123 @@
+/* Polls component styling with consistent variables and dark mode support */
+
+.poll {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin: 0 0 16px;
+  background: var(--surface);
+}
+
+.poll-q {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+
+.poll-meta {
+  font-size: 13px;
+  color: var(--text-muted, #676C73);
+  margin-top: 10px;
+}
+
+.poll-opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 6px;
+  cursor: pointer;
+}
+
+.poll-opt:hover {
+  background: var(--surface-2);
+}
+
+.poll-opt input {
+  width: 18px;
+  height: 18px;
+  background-color: var(--accent);
+}
+
+.poll-bar {
+  position: relative;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  margin-bottom: 6px;
+  overflow: hidden;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.poll-bar .poll-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: var(--accent-soft);
+  z-index: 0;
+}
+
+.poll-bar span:not(.poll-fill) {
+  position: relative;
+  z-index: 1;
+}
+
+.poll-bar.mine {
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+.poll-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.poll-form {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+}
+
+.poll-form legend {
+  padding: 0 6px 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.poll-form textarea,
+.poll-form input[type="text"],
+.poll-form input[type="datetime-local"] {
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 4px;
+}
+
+.poll-form label {
+  display: block;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.poll-form .poll-check {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+@media (max-width: 480px) {
+  .poll {
+    padding: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .poll-bar .poll-fill {
+    transition: width 0.3s ease;
+  }
+}

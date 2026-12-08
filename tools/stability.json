@@ -9,6 +9,7 @@
     "moothold/flavor-intranet": "preview",
     "moothold/mentions": "beta",
     "moothold/anti-spam": "beta",
-    "moothold/reactions": "beta"
+    "moothold/reactions": "beta",
+    "moothold/polls": "beta"
   }
 }

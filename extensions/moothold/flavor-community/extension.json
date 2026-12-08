@@ -20,12 +20,14 @@
     "moothold/reactions": "^1.0",
     "moothold/mentions": "^1.0",
     "moothold/auth-2fa": "^1.0",
-    "moothold/anti-spam": "^1.0"
+    "moothold/anti-spam": "^1.0",
+    "moothold/polls": "^1.0"
   },
   "dependencies": {
     "moothold/reactions": "^1.0",
     "moothold/mentions": "^1.0",
     "moothold/auth-2fa": "^1.0",
-    "moothold/anti-spam": "^1.0"
+    "moothold/anti-spam": "^1.0",
+    "moothold/polls": "^1.0"
   }
 }
