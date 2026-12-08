@@ -130,7 +130,7 @@ class Extension implements ExtensionInterface
                 'user_id' => (int)$userId,
                 'type' => $type,
             ]);
-            return ['action' => 'removed', 'type' => $type, 'count' => $this->getReactionCount($postId)];
+            return ['action' => 'removed', 'type' => $type, 'count' => $this->getReactionCount($postId), 'counts' => $this->countsByType($postId)];
         }
 
         // Add the reaction
@@ -140,7 +140,7 @@ class Extension implements ExtensionInterface
             'type' => $type,
         ]);
 
-        return ['action' => 'added', 'type' => $type, 'count' => $this->getReactionCount($postId)];
+        return ['action' => 'added', 'type' => $type, 'count' => $this->getReactionCount($postId), 'counts' => $this->countsByType($postId)];
     }
 
     /**
@@ -167,12 +167,37 @@ class Extension implements ExtensionInterface
     {
         $postId = (int)($post['id'] ?? 0);
         $post['reaction_count'] = $this->getReactionCount($postId);
+        $post['reactions'] = $this->countsByType($postId);
+        if (session_status() === PHP_SESSION_NONE) {
+            @session_start();
+        }
+        $uid = (int)($_SESSION['moothold_user_id'] ?? 0);
+        $mine = [];
+        if ($uid > 0) {
+            foreach (Database::getInstance()->select('agora_reactions', [], ['post_id' => $postId, 'user_id' => $uid]) as $r) {
+                $mine[] = (string)($r['type'] ?? '');
+            }
+        }
+        $post['reactions_mine'] = $mine;
         return $post;
     }
 
     private function onUserRegistered(array $user): void
     {
         // Log new user for analytics
+    }
+
+    /** Reaction counts per type (only types with count > 0). */
+    private function countsByType(int $postId): array
+    {
+        $out = [];
+        foreach (Database::getInstance()->select('agora_reactions', [], ['post_id' => $postId]) as $r) {
+            $t = (string)($r['type'] ?? '');
+            if ($t !== '') {
+                $out[$t] = ($out[$t] ?? 0) + 1;
+            }
+        }
+        return $out;
     }
 
     /**

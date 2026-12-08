@@ -1,102 +1,95 @@
 /**
- * Moothold Reactions Extension — JS
- * Renders reaction buttons on posts, handles toggle via AJAX.
+ * Moothold Reactions Extension - JS
+ * Renders a compact reaction bar (chips for used reactions + one "add" picker) and toggles via fetch.
  */
 (function () {
   'use strict';
 
-  var EMOJIS = {
-    like: '\uD83D\uDC4D',
-    love: '\u2764\uFE0F',
-    haha: '\uD83D\uDE04',
-    wow: '\uD83D\uDE2E',
-    sad: '\uD83D\uDE22',
-    thanks: '\uD83D\uDE4F',
-  };
+  var EMOJIS = { like: '👍', love: '❤️', haha: '😄', wow: '😮', sad: '😢', thanks: '🙏' };
+  var TYPES = Object.keys(EMOJIS);
 
-  var types = Object.keys(EMOJIS);
+  function parse(bar, attr, fallback) {
+    try { return JSON.parse(bar.getAttribute(attr) || ''); } catch (e) { return fallback; }
+  }
 
-  function initReactionButtons() {
-    // Find reaction containers on each post
-    var containers = document.querySelectorAll('[data-reaction-count]');
-    for (var i = 0; i < containers.length; i++) {
-      var container = containers[i];
-      var postId = container.getAttribute('data-reaction-id');
+  function el(tag, cls, attrs) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    for (var k in (attrs || {})) n.setAttribute(k, attrs[k]);
+    return n;
+  }
 
-      // Create reaction button row if not present
-      if (container.querySelector('.reaction-btns')) continue;
-
-      var btnRow = document.createElement('div');
-      btnRow.className = 'reaction-btns';
-
-      for (var t = 0; t < types.length; t++) {
-        var btn = document.createElement('button');
-        btn.className = 'reaction-btn';
-        btn.setAttribute('data-type', types[t]);
-        btn.setAttribute('data-post-id', postId);
-        btn.setAttribute('title', types[t]);
-        btn.type = 'button';
-        btn.textContent = EMOJIS[types[t]];
-        btn.addEventListener('click', toggleReaction);
-        btnRow.appendChild(btn);
-      }
-
-      container.appendChild(btnRow);
+  function render(bar, state) {
+    var csrf = bar.getAttribute('data-csrf') || '';
+    var guest = csrf === '';
+    bar.textContent = '';
+    TYPES.forEach(function (t) {
+      var n = state.counts[t] || 0;
+      if (n <= 0) return;
+      var chip = el('button', 'reaction-chip', { type: 'button', 'data-type': t, 'aria-pressed': state.mine.indexOf(t) >= 0 ? 'true' : 'false' });
+      chip.appendChild(document.createTextNode(EMOJIS[t]));
+      var c = el('span', 'reaction-n'); c.textContent = String(n); chip.appendChild(c);
+      if (guest) chip.disabled = true; else chip.addEventListener('click', function () { toggle(bar, state, t); });
+      bar.appendChild(chip);
+    });
+    if (guest) return;
+    var add = el('button', 'reaction-add', { type: 'button', 'aria-label': 'Add reaction', 'aria-expanded': 'false' });
+    add.textContent = '+';
+    var picker = el('div', 'reaction-picker', { role: 'menu' });
+    picker.hidden = true;
+    TYPES.forEach(function (t) {
+      var b = el('button', 'reaction-pick', { type: 'button', 'data-type': t, 'aria-label': t });
+      b.textContent = EMOJIS[t];
+      b.addEventListener('click', function () { toggle(bar, state, t); });
+      picker.appendChild(b);
+    });
+    add.addEventListener('click', function (e) {
+      e.stopPropagation();
+      picker.hidden = !picker.hidden;
+      add.setAttribute('aria-expanded', picker.hidden ? 'false' : 'true');
+    });
+    bar.appendChild(add);
+    bar.appendChild(picker);
+    if (state.error) {
+      var er = el('span', 'reaction-error', { role: 'alert' }); er.textContent = state.error; bar.appendChild(er);
     }
   }
 
-  function toggleReaction(e) {
-    var btn = e.target.closest('.reaction-btn');
-    if (!btn) return;
-
-    var postId = btn.getAttribute('data-post-id');
-    var type = btn.getAttribute('data-type');
-
-    var csrfEl = document.querySelector('meta[name="csrf_token"], input[name="csrf_token"]');
-    var csrf = csrfEl ? (csrfEl.value || csrfEl.getAttribute('content')) : '';
-
+  function toggle(bar, state, type) {
     var fd = new FormData();
-    fd.append('post_id', postId);
+    fd.append('post_id', bar.getAttribute('data-post-id'));
     fd.append('type', type);
-    fd.append('csrf_token', csrf);
-
-    fetch('/reactions/toggle', {
-      method: 'POST',
-      body: fd,
-      credentials: 'same-origin',
-    })
-      .then(function (res) { return res.json(); })
-      .then(function (data) {
-        if (data.error) {
-          alert(data.error);
-          return;
-        }
-        // Update count display
-        var container = btn.closest('[data-reaction-count]');
-        if (container) {
-          var countEl = container.querySelector('[data-reaction-count]');
-          if (countEl) countEl.textContent = data.count;
-        }
-        // Visual feedback
-        if (data.action === 'added') {
-          btn.classList.add('active');
-        } else {
-          btn.classList.remove('active');
-        }
+    fd.append('csrf_token', bar.getAttribute('data-csrf'));
+    fetch('/reactions/toggle', { method: 'POST', body: fd, credentials: 'same-origin' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d.error) { state.error = d.error; render(bar, state); return; }
+        state.error = '';
+        state.counts = d.counts || {};
+        var i = state.mine.indexOf(type);
+        if (d.action === 'added' && i < 0) state.mine.push(type);
+        if (d.action === 'removed' && i >= 0) state.mine.splice(i, 1);
+        render(bar, state);
       })
-      .catch(function () {});
+      .catch(function () { state.error = 'Network error'; render(bar, state); });
   }
 
-  // Initialize on DOMContentLoaded and after AJAX content loads
-  document.addEventListener('DOMContentLoaded', initReactionButtons);
-
-  // Hook into the forum's AJAX post system (if it uses a custom event)
-  if (typeof window.addEventListener === 'function') {
-    window.addEventListener('DOMNodeInserted', function (e) {
-      if (e.target && e.target.querySelectorAll) {
-        var els = e.target.querySelectorAll('[data-reaction-count]');
-        if (els.length > 0) initReactionButtons();
-      }
-    });
+  function init() {
+    var bars = document.querySelectorAll('.reaction-bar');
+    for (var i = 0; i < bars.length; i++) {
+      render(bars[i], { counts: parse(bars[i], 'data-counts', {}), mine: parse(bars[i], 'data-mine', []), error: '' });
+    }
   }
+
+  function closeAll() {
+    var ps = document.querySelectorAll('.reaction-picker');
+    for (var i = 0; i < ps.length; i++) {
+      ps[i].hidden = true;
+      var a = ps[i].parentNode.querySelector('.reaction-add');
+      if (a) a.setAttribute('aria-expanded', 'false');
+    }
+  }
+  document.addEventListener('click', function (e) { if (!e.target.closest || !e.target.closest('.reaction-picker')) closeAll(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

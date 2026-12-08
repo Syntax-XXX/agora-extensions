@@ -1,42 +1,21 @@
-/**
- * Moothold Reactions Extension — CSS
- */
-
-.reaction-btns {
-  display: flex;
-  gap: 6px;
-  margin-top: 6px;
-  flex-wrap: wrap;
-}
-
-.reaction-btn {
-  background: none;
-  border: 1px solid var(--border-color, #e0e0e0);
-  border-radius: 8px;
-  padding: 4px 10px;
-  font-size: 15px;
-  cursor: pointer;
-  line-height: 1;
-  transition: background-color 0.2s, border-color 0.2s, transform 0.1s;
-  user-select: none;
-}
-
-.reaction-btn:hover {
-  background: var(--bg-hover, #f0f0f0);
-  transform: scale(1.1);
-}
-
-.reaction-btn:active {
-  transform: scale(0.95);
-}
-
-.reaction-btn.active {
-  border-color: var(--accent-color, #4a90d9);
-  background: var(--accent-bg, #e8f0fe);
-}
-
-.reaction-count {
-  font-size: 13px;
-  color: var(--text-secondary, #666);
-  margin-right: 8px;
-}
+/* Moothold Reactions Extension - CSS */
+.reaction-bar { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
+.reaction-chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; font-size: 14px; line-height: 1.4;
+  background: transparent; color: var(--text, #1b1a17); border: 1px solid var(--border, #e3e0d8); border-radius: 999px; cursor: pointer; }
+.reaction-chip:hover:not(:disabled) { background: var(--surface-2, #f4f2ec); }
+.reaction-chip:disabled { cursor: default; }
+.reaction-chip[aria-pressed="true"] { background: var(--accent-soft, #e3efe9); border-color: var(--accent, #2f6f5e); }
+.reaction-n { font-size: 13px; font-variant-numeric: tabular-nums; color: var(--muted, #6b675e); }
+.reaction-add { width: 28px; height: 28px; padding: 0; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 16px; line-height: 1; background: transparent; color: var(--muted, #6b675e);
+  border: 1px dashed var(--border, #e3e0d8); border-radius: 50%; cursor: pointer; }
+.reaction-add:hover { border-color: var(--accent, #2f6f5e); color: var(--accent, #2f6f5e); }
+.reaction-picker { position: absolute; top: 100%; left: 0; z-index: 20; display: flex; gap: 4px; padding: 6px; margin-top: 4px;
+  background: var(--surface, #fff); border: 1px solid var(--border, #e3e0d8); border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,.12); }
+.reaction-picker[hidden] { display: none; }
+.reaction-pick { width: 36px; height: 36px; font-size: 20px; line-height: 1; background: none; border: none; border-radius: 8px; cursor: pointer; }
+.reaction-pick:hover { background: var(--surface-2, #f4f2ec); }
+@media (prefers-reduced-motion: no-preference) { .reaction-pick { transition: transform .1s; } .reaction-pick:hover { transform: scale(1.15); } }
+.reaction-error { font-size: 13px; color: #b3261e; }
+.reaction-bar button:focus-visible { outline: 2px solid var(--accent, #2f6f5e); outline-offset: 2px; }
+[data-theme="dark"] .reaction-picker { box-shadow: 0 6px 20px rgba(0,0,0,.5); }
