@@ -17,7 +17,7 @@ function build_core_package(string $coreDir, string $output, string $baseUrl): a
     @unlink("$tar.gz");
     $phar = new PharData($tar);
     $top = "moothold-$ver";
-    foreach (['app', 'public', 'bin', 'config'] as $d) {
+    foreach (['app', 'public', 'bin', 'config', 'storage'] as $d) {
         $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator("$coreDir/$d", FilesystemIterator::SKIP_DOTS));
         foreach ($it as $f) {
             if ($f->isFile()) {
