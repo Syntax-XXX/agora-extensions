@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moothold extension registry</title>
+<meta name="description" content="Official extensions, themes, flavors and language packs for the Moothold forum.">
+<link rel="stylesheet" href="assets/catalog.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="./">Moothold <span>registry</span></a>
+    <nav aria-label="Project">
+      <a href="https://github.com/Syntax-XXX/moothold">Forum</a>
+      <a href="https://syntax-xxx.github.io/moothold/">Docs</a>
+      <a href="https://github.com/Syntax-XXX/moothold-extensions">Source</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="intro">
+    <h1>Extensions for Moothold</h1>
+    <p class="lede">Everything listed here can be installed from your forum's admin area or with
+      <code>php bin/moothold ext install &lt;id&gt;</code>. Every package is checked against a SHA-256 hash, and the
+      list itself is signed, so a tampered download is refused.</p>
+    <p class="notice"><strong>Early beta.</strong> 9 of 31 packages do something today (marked
+      Stable, Beta or Preview); the rest are placeholders that install but do nothing yet. The status of each package is shown below.</p>
+  </section>
+
+  <nav class="jump" aria-label="Sections">
+    <a href="#flavor">Flavors <span>3</span></a>
+    <a href="#extension">Extensions <span>24</span></a>
+    <a href="#theme">Themes <span>3</span></a>
+    <a href="#language">Language packs <span>1</span></a>
+    <a href="#use">Use this registry</a>
+  </nav>
+
+  <section id="flavor" class="group">
+    <h2>Flavors</h2>
+    <p class="sub">A starting configuration: a set of extensions chosen during installation.</p>
+    <ul class="list">
+      <li class="item">
+        <div class="item-main">
+          <h3>Flavor Community <span class="status s-preview" title="Installable; only part of the planned features exist.">Preview</span></h3>
+          <p class="id"><code>moothold/flavor-community</code></p>
+          <p class="desc">Community flavor with social features</p>
+          <p class="deps">Includes <code>moothold/reactions</code>, <code>moothold/mentions</code>, <code>moothold/auth-2fa</code>, <code>moothold/anti-spam</code>, <code>moothold/polls</code></p>
+        </div>
+        <dl class="meta">
+          <div><dt>Version</dt><dd>1.0.0</dd></div>
+          <div><dt>Size</dt><dd>2 KB</dd></div>
+          <div><dt>License</dt><dd>MIT</dd></div>
+          <div><dt>Download</dt><dd><a href="packages/moothold/flavor-community/flavor-community-1.0.0.zip">zip</a></dd></div>
+        </dl>
+      </li>
+      <li class="item">
+        <div class="item-main">
+          <h3>Flavor Intranet <span class="status s-preview" title="Installable; only part of the planned features exist.">Preview</span></h3>
+          <p class="id"><code>moothold/flavor-intranet</code></p>
+          <p class="desc">Intranet flavor with organization features</p>
+          <p class="deps">Includes <code>moothold/auth-2fa</code>, <code>moothold/api-webhooks</code>, <code>moothold/seo-feeds</code>, <code>moothold/search-advanced</code></p>
+        </div>
+        <dl class="meta">
+          <div><dt>Version</dt><dd>1.0.0</dd></div>
+          <div><dt>Size</dt><dd>2 KB</dd></div>
+          <div><dt>License</dt><dd>MIT</dd></div>
+          <div><dt>Download</dt><dd><a href="packages/moothold/flavor-intranet/flavor-intranet-1.0.0.zip">zip</a></dd></div>
+        </dl>
+      </li>
+      <li class="item">
+        <div class="item-main">
+          <h3>Flavor Support <span class="status s-preview" title="Installable; only part of the planned features exist.">Preview</span></h3>
+          <p class="id"><code>moothold/flavor-support</code></p>
+          <p class="desc">Support flavor with ticketing and knowledge base</p>
+          <p class="deps">Includes <code>moothold/announcements</code>, <code>moothold/wiki-posts</code>, <code>moothold/drafts</code></p>
+        </div>
+        <dl class="meta">
+          <div><dt>Version</dt><dd>1.0.0</dd></div>
+          <div><dt>Size</dt><dd>2 KB</dd></div>
+          <div><dt>License</dt><dd>MIT</dd></div>
+          <div><dt>Download</dt><dd><a href="packages/moothold/flavor-support/flavor-support-1.0.0.zip">zip</a></dd></div>
+        </dl>
+      </li>
+    </ul>
+  </section>
+  <section id="extension" class="group">
+    <h2>Extensions</h2>
+    <p class="sub">Features you can add to any Moothold forum.</p>
+    <ul class="list">
+      <li class="item">
+        <div class="item-main">
+          <h3>API &amp; Webhooks <span class="status s-placeholder" title="Skeleton only. Installs, but does nothing useful yet.">Placeholder</span></h3>
+          <p class="id"><code>moothold/api-webhooks</code></p>
+        </div>
+        <dl class="meta">
+          <div><dt>Version</dt><dd>1.0.0</dd></div>
+          <div><dt>Size</dt><dd>2 KB</dd></div>
+          <div><dt>License</dt><dd>MIT</dd></div>
+          <div><dt>Download</dt><dd><a href="packages/moothold/api-webhooks/api-webhooks-1.0.0.zip">zip</a></dd></div>
+        </dl>
+      </li>
+      <li class="item">
+        <div class="item-main">
+          <h3>Advanced Search <span class="status s-placeholder" title="Skeleton only. Installs, but does nothing useful yet.">Placeholder</span></h3>
+          <p class="id"><code>moothold/search-advanced</code></p>
+        </div>
+        <dl class="meta">
+          <div><dt>Version</dt><dd>1.0.0</dd></div>
+          <div><dt>Size</dt><dd>2 KB</dd></div>
+          <div><dt>License</dt><dd>MIT</dd></div>
+          <div><dt>Download</dt><dd><a href="packages/moothold/search-advanced/search-advanced-1.0.0.zip">zip</a></dd></div>
+        </dl>
+      </li>
+      <li class="item">
+        <div class="item-main">
+          <h3>Announcements <span class="status s-placeholder" title="Skeleton only. Installs, but does nothing useful yet.">Placeholder</span></h3>
+          <p class="id"><code>moothold/announcements</code></p>
+        </div>
+        <dl class="meta">
+          <div><dt>Version</dt><dd>1.0.0</dd></div>
+          <div><dt>Size</dt><dd>2 KB</dd></div>
+          <div><dt>License</dt><dd>MIT</dd></div>
+          <div><dt>Download</dt><dd><a href="packages/moothold/announcements/announcements-1.0.0.zip">zip</a></dd></div>
+        </dl>
+      </li>
+      <li class="item">
+        <div class="item-main">
+          <h3>Anti-Spam <span class="status s-beta" title="Works and is tested, but may still change.">Beta</span></h3>
+          <p class="id"><code>moothold/anti-spam</code></p>
+          <p class="desc">Honeypot field, word filter, link count limit, and stopforumspam integration</p>
+        </div>
+        <dl class="meta">
+          <div><dt>Version</dt><dd>1.0.0</dd></div>
+          <div><dt>Size</dt><dd>2 KB</dd></div>
+          <div><dt>License</dt><dd>MIT</dd></div>
+          <div><dt>Download</dt><dd><a href="packages/moothold/anti-spam/anti-spam-1.0.0.zip">zip</a></dd></div>
+        </dl>
+      </li>
+      <li class="item">
+        <div class="item-main">
+          <h3>Auth Ldap <span class="status s-placeholder" title="Skeleton only. Installs, but does nothing useful yet.">Placeholder</span></h3>
+          <p class="id"><code>moothold/auth-ldap</code></p>
+          <p class="desc">LDAP/Active Directory authentication integration</p>
+        </div>
+        <dl class="meta">
+          <div><dt>Version</dt><dd>1.0.0</dd></div>
+          <div><dt>Size</dt><dd>2 KB</dd></div>
+          <div><dt>License</dt><dd>MIT</dd></div>
+          <div><dt>Download</dt><dd><a href="packages/moothold/auth-ldap/auth-ldap-1.0.0.zip">zip</a></dd></div>
+        </dl>
+      </li>
+      <li class="item">
+        <div class="item-main">
+          <h3>Badges <span class="status s-placeholder" title="Skeleton only. Installs, but does nothing useful yet.">Placeholder</span></h3>
+          <p class="id"><code>moothold/badges</code></p>
+          <p class="desc">Automatic badges (first post, 10/100 posts, first solution, 1 year member, popular post) + manual badges, leaderboard</p>
+        </div>
+        <dl class="meta">
+          <div><dt>Version</dt><dd>1.0.0</dd></div>
+          <div><dt>Size</dt><dd>3 KB</dd></div>
+          <div><dt>License</dt><dd>MIT</dd></div>
+          <div><dt>Download</dt><dd><a href="packages/moothold/badges/badges-1.0.0.zip">zip</a></dd></div>
+        </dl>
+      </li>
+      <li class="item">
+        <div class="item-main">
+          <h3>Bookmarks &amp; Watch <span class="status s-placeholder" title="Skeleton only. Installs, but does nothing useful yet.">Placeholder</span></h3>
+          <p class="id"><code>moothold/bookmarks</code></p>
+          <p class="desc">Bookmarks, watch/unwatch thread, follow category, notifications</p>
+        </div>
+        <dl class="meta">
+          <div><dt>Version</dt><dd>1.0.0</dd></div>
+          <div><dt>Size</dt><dd>2 KB</dd></div>
+          <div><dt>License</dt><dd>MIT</dd></div>
+          <div><dt>Download</dt><dd><a href="packages/moothold/bookmarks/bookmarks-1.0.0.zip">zip</a></dd></div>
+        </dl>
+      </li>
+      <li class="item">
+        <div class="item-main">
+          <h3>Drafts <span class="status s-placeholder" title="Skeleton only. Installs, but does nothing useful yet.">Placeholder</span></h3>
+          <p class="id"><code>moothold/drafts</code></p>
+        </div>
+        <dl class="meta">
+          <div><dt>Version</dt><dd>1.0.0</dd></div>
+          <div><dt>Size</dt><dd>2 KB</dd></div>
+          <div><dt>License</dt><dd>MIT</dd></div>
+          <div><dt>Download</dt><dd><a href="packages/moothold/drafts/drafts-1.0.0.zip">zip</a></dd></div>
+        </dl>
+      </li>
+      <li class="item">
+        <div class="item-main">
+          <h3>Link Previews <span class="status s-placeholder" title="Skeleton only. Installs, but does nothing useful yet.">Placeholder</span></h3>
+          <p class="id"><code>moothold/link-previews</code></p>
+        </div>
+        <dl class="meta">
+          <div><dt>Version</dt><dd>1.0.0</dd></div>
+          <div><dt>Size</dt><dd>2 KB</dd></div>
+          <div><dt>License</dt><dd>MIT</dd></div>
+          <div><dt>Download</dt><dd><a href="packages/moothold/link-previews/link-previews-1.0.0.zip">zip</a></dd></div>
+        </dl>
+      </li>
+      <li class="item">
+        <div class="item-main">
+          <h3>Mentions <span class="status s-beta" title="Works and is tested, but may still change.">Beta</span></h3>
+          <p class="id"><code>moothold/mentions</code></p>
+          <p class="desc">Mention users with @username in posts; triggers notifications</p>
+        </div>
+        <dl class="meta">
+          <div><dt>Version</dt><dd>1.0.0</dd></div>
+          <div><dt>Size</dt><dd>3 KB</dd></div>
+          <div><dt>License</dt><dd>MIT</dd></div>
+          <div><dt>Download</dt><dd><a href="packages/moothold/mentions/mentions-1.0.0.zip">zip</a></dd></div>
+        </dl>
+      </li>
+      <li class="item">
+        <div class="item-main">
+          <h3>Notifications Plus <span class="status s-placeholder" title="Skeleton only. Installs, but does nothing useful yet.">Placeholder</span></h3>
+          <p class="id"><code>moothold/notifications-plus</code></p>
+        </div>
+        <dl class="meta">
+          <div><dt>Version</dt><dd>1.0.0</dd></div>
+          <div><dt>Size</dt><dd>2 KB</dd></div>
+          <div><dt>License</dt><dd>MIT</dd></div>
+          <div><dt>Download</dt><dd><a href="packages/moothold/notifications-plus/notifications-plus-1.0.0.zip">zip</a></dd></div>
+        </dl>
+      </li>
+      <li class="item">
+        <div class="item-main">
+          <h3>OIDC Authentication <span class="status s-beta" title="Works and is tested, but may still change.">Beta</span></h3>
+          <p class="id"><code>moothold/auth-oidc</code></p>
+          <p class="desc">Single sign-on via OpenID Connect (PKCE flow, JWKS verification)</p>
+        </div>
+        <dl class="meta">
+          <div><dt>Version</dt><dd>1.0.0</dd></div>
+          <div><dt>Size</dt><dd>7 KB</dd></div>
+          <div><dt>License</dt><dd>MIT</dd></div>
+          <div><dt>Download</dt><dd><a href="packages/moothold/auth-oidc/auth-oidc-1.0.0.zip">zip</a></dd></div>
+        </dl>
+      </li>
+      <li class="item">
+        <div class="item-main">
+          <h3>Polls <span class="status s-beta" title="Works and is tested, but may still change.">Beta</span></h3>
+          <p class="id"><code>moothold/polls</code></p>
+          <p class="desc">Single/multiple choice, end date, results after vote or after end</p>
+        </div>
+        <dl class="meta">
+          <div><dt>Version</dt><dd>1.0.0</dd></div>
+          <div><dt>Size</dt><dd>7 KB</dd></div>
+          <div><dt>License</dt><dd>MIT</dd></div>
+          <div><dt>Download</dt><dd><a href="packages/moothold/polls/polls-1.0.0.zip">zip</a></dd></div>
+        </dl>
+      </li>
+      <li class="item">
+        <div class="item-main">
+          <h3>Post Voting <span class="status s-placeholder" title="Skeleton only. Installs, but does nothing useful yet.">Placeholder</span></h3>
+          <p class="id"><code>moothold/post-voting</code></p>
+          <p class="desc">Up/down votes on replies, sort by votes</p>
+        </div>
+        <dl class="meta">
+          <div><dt>Version</dt><dd>1.0.0</dd></div>
+          <div><dt>Size</dt><dd>2 KB</dd></div>
+          <div><dt>License</dt><dd>MIT</dd></div>
+          <div><dt>Download</dt><dd><a href="packages/moothold/post-voting/post-voting-1.0.0.zip">zip</a></dd></div>
+        </dl>
+      </li>
+      <li class="item">
+        <div class="item-main">
+          <h3>Private Messages <span class="status s-placeholder" title="Skeleton only. Installs, but does nothing useful yet.">Placeholder</span></h3>
+          <p class="id"><code>moothold/private-messages</code></p>
+          <p class="desc">1:1 and group conversations (max 10), unread state, leave, block user</p>
+        </div>
+        <dl class="meta">
+          <div><dt>Version</dt><dd>1.0.0</dd></div>
+          <div><dt>Size</dt><dd>2 KB</dd></div>
+          <div><dt>License</dt><dd>MIT</dd></div>
+          <div><dt>Download</dt><dd><a href="packages/moothold/private-messages/private-messages-1.0.0.zip">zip</a></dd></div>
+        </dl>
+      </li>
+      <li class="item">
+        <div class="item-main">
+          <h3>Pwa <span class="status s-placeholder" title="Skeleton only. Installs, but does nothing useful yet.">Placeholder</span></h3>
+          <p class="id"><code>moothold/pwa</code></p>
+          <p class="desc">Progressive Web App support with offline capabilities</p>
+        </div>
+        <dl class="meta">
+          <div><dt>Version</dt><dd>1.0.0</dd></div>
+          <div><dt>Size</dt><dd>4 KB</dd></div>
+          <div><dt>License</dt><dd>MIT</dd></div>
+          <div><dt>Download</dt><dd><a href="packages/moothold/pwa/pwa-1.0.0.zip">zip</a></dd></div>
+        </dl>
+      </li>
+      <li class="item">
+        <div class="item-main">
+          <h3>RSS &amp; SEO Feeds <span class="status s-placeholder" title="Skeleton only. Installs, but does nothing useful yet.">Placeholder</span></h3>
+          <p class="id"><code>moothold/seo-feeds</code></p>
+        </div>
+        <dl class="meta">
+          <div><dt>Version</dt><dd>1.0.0</dd></div>
+          <div><dt>Size</dt><dd>2 KB</dd></div>
+          <div><dt>License</dt><dd>MIT</dd></div>
+          <div><dt>Download</dt><dd><a href="packages/moothold/seo-feeds/seo-feeds-1.0.0.zip">zip</a></dd></div>
+        </dl>
+      </li>
+      <li class="item">
+        <div class="item-main">
+          <h3>Reactions <span class="status s-beta" title="Works and is tested, but may still change.">Beta</span></h3>
+          <p class="id"><code>moothold/reactions</code></p>
+          <p class="desc">Post reactions (like, laugh, heart, etc.) with count display and user lists</p>
+        </div>
+        <dl class="meta">
+          <div><dt>Version</dt><dd>1.0.0</dd></div>
+          <div><dt>Size</dt><dd>6 KB</dd></div>
+          <div><dt>License</dt><dd>MIT</dd></div>
+          <div><dt>Download</dt><dd><a href="packages/moothold/reactions/reactions-1.0.0.zip">zip</a></dd></div>
+        </dl>
+      </li>
+      <li class="item">
+        <div class="item-main">
+          <h3>Solved Answers <span class="status s-placeholder" title="Skeleton only. Installs, but does nothing useful yet.">Placeholder</span></h3>
+          <p class="id"><code>moothold/solved</code></p>
+          <p class="desc">Mark solution (author or mod), solved filter, solution shown under the first post</p>
+        </div>
+        <dl class="meta">
+          <div><dt>Version</dt><dd>1.0.0</dd></div>
+          <div><dt>Size</dt><dd>6 KB</dd></div>
+          <div><dt>License</dt><dd>MIT</dd></div>
+          <div><dt>Download</dt><dd><a href="packages/moothold/solved/solved-1.0.0.zip">zip</a></dd></div>
+        </dl>
+      </li>
+      <li class="item">
+        <div class="item-main">
+          <h3>Statistics <span class="status s-placeholder" title="Skeleton only. Installs, but does nothing useful yet.">Placeholder</span></h3>
+          <p class="id"><code>moothold/statistics</code></p>
+          <p class="desc">Statistics dashboard, activity data and CSV export for analytics</p>
+        </div>
+        <dl class="meta">
+          <div><dt>Version</dt><dd>1.0.0</dd></div>
+          <div><dt>Size</dt><dd>2 KB</dd></div>
+          <div><dt>License</dt><dd>MIT</dd></div>
+          <div><dt>Download</dt><dd><a href="packages/moothold/statistics/statistics-1.0.0.zip">zip</a></dd></div>
+        </dl>
+      </li>
+      <li class="item">
+        <div class="item-main">
+          <h3>Tags <span class="status s-placeholder" title="Skeleton only. Installs, but does nothing useful yet.">Placeholder</span></h3>
+          <p class="id"><code>moothold/tags</code></p>
+          <p class="desc">Tags (max 5 per thread), tag pages, tag filter</p>
+        </div>
+        <dl class="meta">
+          <div><dt>Version</dt><dd>1.0.0</dd></div>
+          <div><dt>Size</dt><dd>2 KB</dd></div>
+          <div><dt>License</dt><dd>MIT</dd></div>
+          <div><dt>Download</dt><dd><a href="packages/moothold/tags/tags-1.0.0.zip">zip</a></dd></div>
+        </dl>
+      </li>
+      <li class="item">
+        <div class="item-main">
+          <h3>Trust Levels <span class="status s-placeholder" title="Skeleton only. Installs, but does nothing useful yet.">Placeholder</span></h3>
+          <p class="id"><code>moothold/trust-levels</code></p>
+          <p class="desc">Reputation from received reactions/solutions, trust levels 0-3 with configurable thresholds and limits</p>
+        </div>
+        <dl class="meta">
+          <div><dt>Version</dt><dd>1.0.0</dd></div>
+          <div><dt>Size</dt><dd>2 KB</dd></div>
+          <div><dt>License</dt><dd>MIT</dd></div>
+          <div><dt>Download</dt><dd><a href="packages/moothold/trust-levels/trust-levels-1.0.0.zip">zip</a></dd></div>
+        </dl>
+      </li>
+      <li class="item">
+        <div class="item-main">
+          <h3>Two-Factor Authentication <span class="status s-beta" title="Works and is tested, but may still change.">Beta</span></h3>
+          <p class="id"><code>moothold/auth-2fa</code></p>
+          <p class="desc">Time-based one-time password (TOTP) second factor with backup codes</p>
+        </div>
+        <dl class="meta">
+          <div><dt>Version</dt><dd>1.0.0</dd></div>
+          <div><dt>Size</dt><dd>6 KB</dd></div>
+          <div><dt>License</dt><dd>MIT</dd></div>
+          <div><dt>Download</dt><dd><a href="packages/moothold/auth-2fa/auth-2fa-1.0.0.zip">zip</a></dd></div>
+        </dl>
+      </li>
+      <li class="item">
+        <div class="item-main">
+          <h3>Wiki Posts <span class="status s-placeholder" title="Skeleton only. Installs, but does nothing useful yet.">Placeholder</span></h3>
+          <p class="id"><code>moothold/wiki-posts</code></p>
+        </div>
+        <dl class="meta">
+          <div><dt>Version</dt><dd>1.0.0</dd></div>
+          <div><dt>Size</dt><dd>2 KB</dd></div>
+          <div><dt>License</dt><dd>MIT</dd></div>
+          <div><dt>Download</dt><dd><a href="packages/moothold/wiki-posts/wiki-posts-1.0.0.zip">zip</a></dd></div>
+        </dl>
+      </li>
+    </ul>
+  </section>
+  <section id="theme" class="group">
+    <h2>Themes</h2>
+    <p class="sub">Alternative looks. Themes only change appearance.</p>
+    <ul class="list">
+      <li class="item">
+        <div class="item-main">
+          <h3>Theme High Contrast <span class="status s-placeholder" title="Skeleton only. Installs, but does nothing useful yet.">Placeholder</span></h3>
+          <p class="id"><code>moothold/theme-high-contrast</code></p>
+          <p class="desc">High contrast accessibility theme</p>
+        </div>
+        <dl class="meta">
+          <div><dt>Version</dt><dd>1.0.0</dd></div>
+          <div><dt>Size</dt><dd>3 KB</dd></div>
+          <div><dt>License</dt><dd>MIT</dd></div>
+          <div><dt>Download</dt><dd><a href="packages/moothold/theme-high-contrast/theme-high-contrast-1.0.0.zip">zip</a></dd></div>
+        </dl>
+      </li>
+      <li class="item">
+        <div class="item-main">
+          <h3>Theme Midnight <span class="status s-placeholder" title="Skeleton only. Installs, but does nothing useful yet.">Placeholder</span></h3>
+          <p class="id"><code>moothold/theme-midnight</code></p>
+          <p class="desc">Dark midnight blue theme</p>
+        </div>
+        <dl class="meta">
+          <div><dt>Version</dt><dd>1.0.0</dd></div>
+          <div><dt>Size</dt><dd>3 KB</dd></div>
+          <div><dt>License</dt><dd>MIT</dd></div>
+          <div><dt>Download</dt><dd><a href="packages/moothold/theme-midnight/theme-midnight-1.0.0.zip">zip</a></dd></div>
+        </dl>
+      </li>
+      <li class="item">
+        <div class="item-main">
+          <h3>Theme Paper <span class="status s-placeholder" title="Skeleton only. Installs, but does nothing useful yet.">Placeholder</span></h3>
+          <p class="id"><code>moothold/theme-paper</code></p>
+          <p class="desc">Warm cream-colored paper theme</p>
+        </div>
+        <dl class="meta">
+          <div><dt>Version</dt><dd>1.0.0</dd></div>
+          <div><dt>Size</dt><dd>3 KB</dd></div>
+          <div><dt>License</dt><dd>MIT</dd></div>
+          <div><dt>Download</dt><dd><a href="packages/moothold/theme-paper/theme-paper-1.0.0.zip">zip</a></dd></div>
+        </dl>
+      </li>
+    </ul>
+  </section>
+  <section id="language" class="group">
+    <h2>Language packs</h2>
+    <p class="sub">Additional interface languages.</p>
+    <ul class="list">
+      <li class="item">
+        <div class="item-main">
+          <h3>Lang Fr <span class="status s-placeholder" title="Skeleton only. Installs, but does nothing useful yet.">Placeholder</span></h3>
+          <p class="id"><code>moothold/lang-fr</code></p>
+          <p class="desc">French language pack</p>
+        </div>
+        <dl class="meta">
+          <div><dt>Version</dt><dd>1.0.0</dd></div>
+          <div><dt>Size</dt><dd>2 KB</dd></div>
+          <div><dt>License</dt><dd>MIT</dd></div>
+          <div><dt>Download</dt><dd><a href="packages/moothold/lang-fr/lang-fr-1.0.0.zip">zip</a></dd></div>
+        </dl>
+      </li>
+    </ul>
+  </section>
+
+  <section id="use" class="group use">
+    <h2>Use this registry</h2>
+    <p>Point a forum at this registry with <code>--registry</code> and <code>--registry-key</code>, or verify it by
+      hand:</p>
+<pre><code># install a flavor with its extensions
+php bin/moothold install --flavor community --registry https://syntax-xxx.github.io/moothold-extensions/index.json --registry-key registry.pub ...
+
+# install a single extension
+php bin/moothold ext install moothold/auth-oidc --registry https://syntax-xxx.github.io/moothold-extensions/index.json --registry-key registry.pub
+
+# check the signature yourself
+curl -sO https://syntax-xxx.github.io/moothold-extensions/index.json -sO https://syntax-xxx.github.io/moothold-extensions/index.json.sig -sO https://syntax-xxx.github.io/moothold-extensions/registry.pub
+openssl dgst -sha256 -verify registry.pub -signature index.json.sig index.json</code></pre>
+    <dl class="facts">
+      <div><dt>Index</dt><dd><a href="index.json">index.json</a> · <a href="index.json.sig">index.json.sig</a></dd></div>
+      <div><dt>Public key</dt><dd><a href="registry.pub">registry.pub</a> (RSA 2048; index.json.sig is a raw RSA-SHA256 signature)</dd></div>
+      <div><dt>Key fingerprint</dt><dd><code>5B52:BF82:B075:469C:123E:5E05:64AD:1A46</code></dd></div>
+      <div><dt>Built</dt><dd><time datetime="2026-12-09T18:31:45+00:00">2026-12-09T18:31 UTC</time></dd></div>
+    </dl>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap">Moothold is free software. Fonts: IBM Plex Sans and Fraunces, SIL Open Font License 1.1
+    (<a href="assets/fonts/OFL-IBM-Plex.txt">Plex</a>, <a href="assets/fonts/OFL-Fraunces.txt">Fraunces</a>).
+    This page loads nothing from other servers.</div>
+</footer>
+</body>
+</html>

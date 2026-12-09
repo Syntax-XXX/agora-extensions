@@ -1,0 +1,894 @@
+{
+    "packages": [
+        {
+            "id": "moothold/announcements",
+            "type": "extension",
+            "version": "1.0.0",
+            "sha256": "8e60eb6f02457d32ed639aa389158fcfc1070786d5bad4c3547e89cbcf479eeb",
+            "size": 2154,
+            "download_url": "https://syntax-xxx.github.io/moothold-extensions/packages/moothold/announcements/announcements-1.0.0.zip",
+            "name": {
+                "de": "Ank\u00fcndigungen",
+                "en": "Announcements"
+            },
+            "description": "",
+            "requires": {
+                "moothold": ">=0.9.0-beta.1",
+                "php": ">=8.1"
+            },
+            "dependencies": [],
+            "category": "communication",
+            "icon": "megaphone",
+            "license": "MIT",
+            "stability": "placeholder"
+        },
+        {
+            "id": "moothold/anti-spam",
+            "type": "extension",
+            "version": "1.0.0",
+            "sha256": "f008051585f556fac737e40cf76c24a39f643710319834fdd6ced14c8f20e5be",
+            "size": 2289,
+            "download_url": "https://syntax-xxx.github.io/moothold-extensions/packages/moothold/anti-spam/anti-spam-1.0.0.zip",
+            "name": {
+                "de": "Anti-Spam",
+                "en": "Anti-Spam"
+            },
+            "description": {
+                "en": "Honeypot field, word filter, link count limit, and stopforumspam integration",
+                "de": "Honeypot-Feld, Wortfilter, Link-Limit und StopForumSpam-Integration"
+            },
+            "requires": {
+                "moothold": ">=0.9.0-beta.1",
+                "php": ">=8.1"
+            },
+            "dependencies": [],
+            "category": "security",
+            "icon": "ban",
+            "license": "MIT",
+            "stability": "beta"
+        },
+        {
+            "id": "moothold/api-webhooks",
+            "type": "extension",
+            "version": "1.0.0",
+            "sha256": "15ce7d6fbdb3b5e24306e8a15c7606186f17e7b0926b57c099223893fad48528",
+            "size": 2196,
+            "download_url": "https://syntax-xxx.github.io/moothold-extensions/packages/moothold/api-webhooks/api-webhooks-1.0.0.zip",
+            "name": {
+                "de": "API & Webhooks",
+                "en": "API & Webhooks"
+            },
+            "description": "",
+            "requires": {
+                "moothold": ">=0.9.0-beta.1",
+                "php": ">=8.1"
+            },
+            "dependencies": [],
+            "category": "api",
+            "icon": "code",
+            "license": "MIT",
+            "stability": "placeholder"
+        },
+        {
+            "id": "moothold/auth-2fa",
+            "type": "extension",
+            "version": "1.0.0",
+            "sha256": "a95d4235adc84db02c796bd5120432b7f636ead16add9af985098efcabbd213b",
+            "size": 6375,
+            "download_url": "https://syntax-xxx.github.io/moothold-extensions/packages/moothold/auth-2fa/auth-2fa-1.0.0.zip",
+            "name": {
+                "de": "Zwei-Faktor-Authentifizierung",
+                "en": "Two-Factor Authentication"
+            },
+            "description": {
+                "en": "Time-based one-time password (TOTP) second factor with backup codes",
+                "de": "Zeitbasierte Einmal-Passw\u00f6rter (TOTP) als zweiter Faktor mit Wiederherstellungscodes"
+            },
+            "requires": {
+                "moothold": ">=0.9.0-beta.1",
+                "php": ">=8.1"
+            },
+            "dependencies": [],
+            "category": "security",
+            "icon": "shield",
+            "license": "MIT",
+            "stability": "beta"
+        },
+        {
+            "id": "moothold/auth-ldap",
+            "type": "extension",
+            "version": "1.0.0",
+            "sha256": "c738930e99f662ec679acc18d0760626b2af1273d02f7e29a617e29a6e8aaadb",
+            "size": 2370,
+            "download_url": "https://syntax-xxx.github.io/moothold-extensions/packages/moothold/auth-ldap/auth-ldap-1.0.0.zip",
+            "name": {
+                "en": "Auth Ldap",
+                "de": "Auth Ldap"
+            },
+            "description": {
+                "en": "LDAP/Active Directory authentication integration",
+                "de": "LDAP/Active Directory Authentifizierungsintegration"
+            },
+            "requires": {
+                "moothold": ">=0.9.0-beta.1",
+                "php": ">=8.1"
+            },
+            "dependencies": [],
+            "category": "security",
+            "icon": "shield",
+            "license": "MIT",
+            "stability": "placeholder"
+        },
+        {
+            "id": "moothold/auth-oidc",
+            "type": "extension",
+            "version": "1.0.0",
+            "sha256": "406aa538abc87d9ee5f6e54c4f9d3624b45f75394516c6cfb39a9de506bd801f",
+            "size": 7240,
+            "download_url": "https://syntax-xxx.github.io/moothold-extensions/packages/moothold/auth-oidc/auth-oidc-1.0.0.zip",
+            "name": {
+                "de": "OIDC-Authentifizierung",
+                "en": "OIDC Authentication"
+            },
+            "description": {
+                "en": "Single sign-on via OpenID Connect (PKCE flow, JWKS verification)",
+                "de": "Single Sign-On via OpenID Connect (PKCE-Flow, JWKS-Verifizierung)"
+            },
+            "requires": {
+                "moothold": ">=0.9.0-beta.1",
+                "php": ">=8.1"
+            },
+            "dependencies": [],
+            "category": "security",
+            "icon": "key",
+            "license": "MIT",
+            "stability": "beta"
+        },
+        {
+            "id": "moothold/badges",
+            "type": "extension",
+            "version": "1.0.0",
+            "sha256": "9ccea26874bd592a34f2875f92b59502b54e02a5023914035d365b463eade46d",
+            "size": 2911,
+            "download_url": "https://syntax-xxx.github.io/moothold-extensions/packages/moothold/badges/badges-1.0.0.zip",
+            "name": {
+                "de": "Abzeichen",
+                "en": "Badges"
+            },
+            "description": {
+                "de": "Automatische Abzeichen (Erster Beitrag, 10/100 Beitr\u00e4ge, erste L\u00f6sung, 1 Jahr Mitglied, beliebter Beitrag) + manuelle Abzeichen, Bestenliste",
+                "en": "Automatic badges (first post, 10/100 posts, first solution, 1 year member, popular post) + manual badges, leaderboard"
+            },
+            "requires": {
+                "moothold": ">=0.9.0-beta.1",
+                "php": ">=8.1"
+            },
+            "dependencies": [],
+            "category": "community",
+            "icon": "award",
+            "license": "MIT",
+            "stability": "placeholder"
+        },
+        {
+            "id": "moothold/bookmarks",
+            "type": "extension",
+            "version": "1.0.0",
+            "sha256": "99f8afed62fffd07791e44f2e89317035b5026d126645d7f415c7cdc558bbd2c",
+            "size": 2134,
+            "download_url": "https://syntax-xxx.github.io/moothold-extensions/packages/moothold/bookmarks/bookmarks-1.0.0.zip",
+            "name": {
+                "de": "Lesezeichen & Beobachten",
+                "en": "Bookmarks & Watch"
+            },
+            "description": {
+                "de": "Lesezeichen, Thread beobachten, Kategorie folgen, Benachrichtigungen",
+                "en": "Bookmarks, watch/unwatch thread, follow category, notifications"
+            },
+            "requires": {
+                "moothold": ">=0.9.0-beta.1",
+                "php": ">=8.1"
+            },
+            "dependencies": [],
+            "category": "engagement",
+            "icon": "bookmark",
+            "license": "MIT",
+            "stability": "placeholder"
+        },
+        {
+            "id": "moothold/drafts",
+            "type": "extension",
+            "version": "1.0.0",
+            "sha256": "4e844109efc4e41bea179f5da5003cbbae227b2d86e30b3cdcabf4e4281755d8",
+            "size": 1704,
+            "download_url": "https://syntax-xxx.github.io/moothold-extensions/packages/moothold/drafts/drafts-1.0.0.zip",
+            "name": {
+                "de": "Entw\u00fcrfe",
+                "en": "Drafts"
+            },
+            "description": "",
+            "requires": {
+                "moothold": ">=0.9.0-beta.1",
+                "php": ">=8.1"
+            },
+            "dependencies": [],
+            "category": "productivity",
+            "icon": "file-text",
+            "license": "MIT",
+            "stability": "placeholder"
+        },
+        {
+            "id": "moothold/flavor-community",
+            "type": "flavor",
+            "version": "1.0.0",
+            "sha256": "869cfe42586fd08c80ebeaa7ceab6b2700901b9c9efa02f4c0c79e02afb0ceda",
+            "size": 2051,
+            "download_url": "https://syntax-xxx.github.io/moothold-extensions/packages/moothold/flavor-community/flavor-community-1.0.0.zip",
+            "name": {
+                "en": "Flavor Community",
+                "de": "Flavor Community"
+            },
+            "description": {
+                "en": "Community flavor with social features",
+                "de": "Community-Flavor mit sozialen Funktionen"
+            },
+            "requires": {
+                "moothold": ">=0.9.0-beta.1",
+                "php": ">=8.1",
+                "moothold/reactions": "^1.0",
+                "moothold/mentions": "^1.0",
+                "moothold/auth-2fa": "^1.0",
+                "moothold/anti-spam": "^1.0",
+                "moothold/polls": "^1.0"
+            },
+            "dependencies": {
+                "moothold/reactions": "^1.0",
+                "moothold/mentions": "^1.0",
+                "moothold/auth-2fa": "^1.0",
+                "moothold/anti-spam": "^1.0",
+                "moothold/polls": "^1.0"
+            },
+            "category": "distribution",
+            "icon": "users",
+            "license": "MIT",
+            "stability": "preview"
+        },
+        {
+            "id": "moothold/flavor-intranet",
+            "type": "flavor",
+            "version": "1.0.0",
+            "sha256": "d93e919c44af4be71b8a34d18457f4a619f820f69244dfe46978009920893239",
+            "size": 2053,
+            "download_url": "https://syntax-xxx.github.io/moothold-extensions/packages/moothold/flavor-intranet/flavor-intranet-1.0.0.zip",
+            "name": {
+                "en": "Flavor Intranet",
+                "de": "Flavor Intranet"
+            },
+            "description": {
+                "en": "Intranet flavor with organization features",
+                "de": "Intranet-Flavor mit Organisationsfunktionen"
+            },
+            "requires": {
+                "moothold": ">=0.9.0-beta.1",
+                "php": ">=8.1",
+                "moothold/auth-2fa": "^1.0",
+                "moothold/api-webhooks": "^1.0",
+                "moothold/seo-feeds": "^1.0",
+                "moothold/search-advanced": "^1.0"
+            },
+            "dependencies": {
+                "moothold/auth-2fa": "^1.0",
+                "moothold/api-webhooks": "^1.0",
+                "moothold/seo-feeds": "^1.0",
+                "moothold/search-advanced": "^1.0"
+            },
+            "category": "distribution",
+            "icon": "building",
+            "license": "MIT",
+            "stability": "preview"
+        },
+        {
+            "id": "moothold/flavor-support",
+            "type": "flavor",
+            "version": "1.0.0",
+            "sha256": "52f50b907d366bad90c3426ff3bd13f4a62bd26b3b0e3aa5d9dba80cb9e70623",
+            "size": 2046,
+            "download_url": "https://syntax-xxx.github.io/moothold-extensions/packages/moothold/flavor-support/flavor-support-1.0.0.zip",
+            "name": {
+                "en": "Flavor Support",
+                "de": "Flavor Support"
+            },
+            "description": {
+                "en": "Support flavor with ticketing and knowledge base",
+                "de": "Support-Flavor mit Ticketing und Wissensbasis"
+            },
+            "requires": {
+                "moothold": ">=0.9.0-beta.1",
+                "php": ">=8.1",
+                "moothold/announcements": "^1.0",
+                "moothold/wiki-posts": "^1.0",
+                "moothold/drafts": "^1.0"
+            },
+            "dependencies": {
+                "moothold/announcements": "^1.0",
+                "moothold/wiki-posts": "^1.0",
+                "moothold/drafts": "^1.0"
+            },
+            "category": "distribution",
+            "icon": "life-ring",
+            "license": "MIT",
+            "stability": "preview"
+        },
+        {
+            "id": "moothold/lang-fr",
+            "type": "language",
+            "version": "1.0.0",
+            "sha256": "2e15a7ead6278af8dc438a1136c9db1dc26c053d550f0c01ddc53e187c766fdf",
+            "size": 2340,
+            "download_url": "https://syntax-xxx.github.io/moothold-extensions/packages/moothold/lang-fr/lang-fr-1.0.0.zip",
+            "name": {
+                "en": "Lang Fr",
+                "de": "Lang Fr"
+            },
+            "description": {
+                "en": "French language pack",
+                "de": "Franz\u00f6sisches Sprachpaket"
+            },
+            "requires": {
+                "moothold": ">=0.9.0-beta.1",
+                "php": ">=8.1"
+            },
+            "dependencies": [],
+            "category": "localization",
+            "icon": "globe",
+            "license": "MIT",
+            "stability": "placeholder"
+        },
+        {
+            "id": "moothold/link-previews",
+            "type": "extension",
+            "version": "1.0.0",
+            "sha256": "5f042ab89dfb34ca22814518570e20ae4b01a587f175b0dd23f1924a5fb35fd3",
+            "size": 2152,
+            "download_url": "https://syntax-xxx.github.io/moothold-extensions/packages/moothold/link-previews/link-previews-1.0.0.zip",
+            "name": {
+                "de": "Link-Vorschauen",
+                "en": "Link Previews"
+            },
+            "description": "",
+            "requires": {
+                "moothold": ">=0.9.0-beta.1",
+                "php": ">=8.1"
+            },
+            "dependencies": [],
+            "category": "rich-media",
+            "icon": "link",
+            "license": "MIT",
+            "stability": "placeholder"
+        },
+        {
+            "id": "moothold/mentions",
+            "type": "extension",
+            "version": "1.0.0",
+            "sha256": "061926fab3d4c5da6cd48af04d78d767ad7e636076c70fd5bdcbd60daa92d9ab",
+            "size": 3555,
+            "download_url": "https://syntax-xxx.github.io/moothold-extensions/packages/moothold/mentions/mentions-1.0.0.zip",
+            "name": {
+                "de": "Erw\u00e4hnungen",
+                "en": "Mentions"
+            },
+            "description": {
+                "en": "Mention users with @username in posts; triggers notifications",
+                "de": "Erw\u00e4hne Nutzer mit @username in Beitr\u00e4gen; l\u00f6st Benachrichtigungen aus"
+            },
+            "requires": {
+                "moothold": ">=0.9.0-beta.1",
+                "php": ">=8.1"
+            },
+            "dependencies": [],
+            "category": "engagement",
+            "icon": "at",
+            "license": "MIT",
+            "stability": "beta"
+        },
+        {
+            "id": "moothold/notifications-plus",
+            "type": "extension",
+            "version": "1.0.0",
+            "sha256": "157dcacfc359bf7758da5ad476f7debf07e0d645c99b07780e29cf2985092c06",
+            "size": 2265,
+            "download_url": "https://syntax-xxx.github.io/moothold-extensions/packages/moothold/notifications-plus/notifications-plus-1.0.0.zip",
+            "name": {
+                "de": "Benachrichtigungen Plus",
+                "en": "Notifications Plus"
+            },
+            "description": "",
+            "requires": {
+                "moothold": ">=0.9.0-beta.1",
+                "php": ">=8.1"
+            },
+            "dependencies": [],
+            "category": "communication",
+            "icon": "bell",
+            "license": "MIT",
+            "stability": "placeholder"
+        },
+        {
+            "id": "moothold/polls",
+            "type": "extension",
+            "version": "1.0.0",
+            "sha256": "c241664e89708f5c0ed48b883013ded1fd91b59e964141c98801cba1ac96ccea",
+            "size": 7658,
+            "download_url": "https://syntax-xxx.github.io/moothold-extensions/packages/moothold/polls/polls-1.0.0.zip",
+            "name": {
+                "de": "Umfragen",
+                "en": "Polls"
+            },
+            "description": {
+                "de": "Einzel- und Mehrfachauswahl, Enddatum, Ergebnisse nach Wahl oder Ende",
+                "en": "Single/multiple choice, end date, results after vote or after end"
+            },
+            "requires": {
+                "moothold": ">=0.9.0-beta.1",
+                "php": ">=8.1"
+            },
+            "dependencies": [],
+            "category": "engagement",
+            "icon": "chart",
+            "license": "MIT",
+            "stability": "beta"
+        },
+        {
+            "id": "moothold/post-voting",
+            "type": "extension",
+            "version": "1.0.0",
+            "sha256": "825670c18da7f3935a826ff494ff4e88941913856d81d4f73413818d8f8b5826",
+            "size": 1974,
+            "download_url": "https://syntax-xxx.github.io/moothold-extensions/packages/moothold/post-voting/post-voting-1.0.0.zip",
+            "name": {
+                "de": "Beitrags-Stimmen",
+                "en": "Post Voting"
+            },
+            "description": {
+                "de": "Up/Down-Votes auf Antworten, Sortierung nach Stimmen",
+                "en": "Up/down votes on replies, sort by votes"
+            },
+            "requires": {
+                "moothold": ">=0.9.0-beta.1",
+                "php": ">=8.1"
+            },
+            "dependencies": [],
+            "category": "engagement",
+            "icon": "arrow-up",
+            "license": "MIT",
+            "stability": "placeholder"
+        },
+        {
+            "id": "moothold/private-messages",
+            "type": "extension",
+            "version": "1.0.0",
+            "sha256": "c92d7629cb94710ef935efd4c7503a17bd2c0ec3f9b08baf0447094d4fc22737",
+            "size": 2076,
+            "download_url": "https://syntax-xxx.github.io/moothold-extensions/packages/moothold/private-messages/private-messages-1.0.0.zip",
+            "name": {
+                "de": "Private Nachrichten",
+                "en": "Private Messages"
+            },
+            "description": {
+                "de": "1:1 und Gruppengespr\u00e4che mit Unread-Status, Verlassen und Blockieren",
+                "en": "1:1 and group conversations (max 10), unread state, leave, block user"
+            },
+            "requires": {
+                "moothold": ">=0.9.0-beta.1",
+                "php": ">=8.1"
+            },
+            "dependencies": [],
+            "category": "communication",
+            "icon": "message",
+            "license": "MIT",
+            "stability": "placeholder"
+        },
+        {
+            "id": "moothold/pwa",
+            "type": "extension",
+            "version": "1.0.0",
+            "sha256": "d17e8d1d20d3942fcccc9a152c9291ab709773017dbab1440bbd0373cc4bb32a",
+            "size": 3939,
+            "download_url": "https://syntax-xxx.github.io/moothold-extensions/packages/moothold/pwa/pwa-1.0.0.zip",
+            "name": {
+                "en": "Pwa",
+                "de": "Pwa"
+            },
+            "description": {
+                "en": "Progressive Web App support with offline capabilities",
+                "de": "Progressive Web App-Unterst\u00fctzung mit Offline-Funktionen"
+            },
+            "requires": {
+                "moothold": ">=0.9.0-beta.1",
+                "php": ">=8.1"
+            },
+            "dependencies": [],
+            "category": "accessibility",
+            "icon": "smartphone",
+            "license": "MIT",
+            "stability": "placeholder"
+        },
+        {
+            "id": "moothold/reactions",
+            "type": "extension",
+            "version": "1.0.0",
+            "sha256": "9a12e96fd52f9ba6bf2fdf21fc5314f528ee6143596b9ba58aa856dc784be162",
+            "size": 6225,
+            "download_url": "https://syntax-xxx.github.io/moothold-extensions/packages/moothold/reactions/reactions-1.0.0.zip",
+            "name": {
+                "de": "Reaktionen",
+                "en": "Reactions"
+            },
+            "description": {
+                "en": "Post reactions (like, laugh, heart, etc.) with count display and user lists",
+                "de": "Beitragsreaktionen (Daumen hoch, Lachen, Herz etc.) mit Anzeige und Nutzerliste"
+            },
+            "requires": {
+                "moothold": ">=0.9.0-beta.1",
+                "php": ">=8.1"
+            },
+            "dependencies": [],
+            "category": "engagement",
+            "icon": "smile",
+            "license": "MIT",
+            "stability": "beta"
+        },
+        {
+            "id": "moothold/search-advanced",
+            "type": "extension",
+            "version": "1.0.0",
+            "sha256": "a3f81d51e7e53ec8894263b6afcd36ca0d6be63029fb18eae4cdadffbe4bd857",
+            "size": 2012,
+            "download_url": "https://syntax-xxx.github.io/moothold-extensions/packages/moothold/search-advanced/search-advanced-1.0.0.zip",
+            "name": {
+                "de": "Erweiterte Suche",
+                "en": "Advanced Search"
+            },
+            "description": "",
+            "requires": {
+                "moothold": ">=0.9.0-beta.1",
+                "php": ">=8.1"
+            },
+            "dependencies": [],
+            "category": "search",
+            "icon": "search",
+            "license": "MIT",
+            "stability": "placeholder"
+        },
+        {
+            "id": "moothold/seo-feeds",
+            "type": "extension",
+            "version": "1.0.0",
+            "sha256": "8fbecfaf5dcfd75ac25a2fa4b7eaaef4659a7f24a0a679340fa26789fd80f299",
+            "size": 1795,
+            "download_url": "https://syntax-xxx.github.io/moothold-extensions/packages/moothold/seo-feeds/seo-feeds-1.0.0.zip",
+            "name": {
+                "de": "RSS & SEO",
+                "en": "RSS & SEO Feeds"
+            },
+            "description": "",
+            "requires": {
+                "moothold": ">=0.9.0-beta.1",
+                "php": ">=8.1"
+            },
+            "dependencies": [],
+            "category": "seo",
+            "icon": "rss",
+            "license": "MIT",
+            "stability": "placeholder"
+        },
+        {
+            "id": "moothold/solved",
+            "type": "extension",
+            "version": "1.0.0",
+            "sha256": "e576c2a9b6e529d98231a286d07bb417c29a36b304f44325832c986de77b7f8e",
+            "size": 5949,
+            "download_url": "https://syntax-xxx.github.io/moothold-extensions/packages/moothold/solved/solved-1.0.0.zip",
+            "name": {
+                "de": "Gel\u00f6st",
+                "en": "Solved Answers"
+            },
+            "description": {
+                "de": "L\u00f6sung markieren (Autor oder Moderator), Gel\u00f6st-Filter, L\u00f6sung unter dem ersten Beitrag",
+                "en": "Mark solution (author or mod), solved filter, solution shown under the first post"
+            },
+            "requires": {
+                "moothold": ">=0.9.0-beta.1",
+                "php": ">=8.1"
+            },
+            "dependencies": [],
+            "category": "qna",
+            "icon": "check-circle",
+            "license": "MIT",
+            "stability": "placeholder"
+        },
+        {
+            "id": "moothold/statistics",
+            "type": "extension",
+            "version": "1.0.0",
+            "sha256": "f8db71aa018f05d5dc3e5d5483bbb728a5baa3c3e77faa96d9600bbe19310006",
+            "size": 2122,
+            "download_url": "https://syntax-xxx.github.io/moothold-extensions/packages/moothold/statistics/statistics-1.0.0.zip",
+            "name": {
+                "de": "Statistiken",
+                "en": "Statistics"
+            },
+            "description": {
+                "de": "Statistik-Dashboard, Activity-Daten und CSV-Export f\u00fcr Analytics",
+                "en": "Statistics dashboard, activity data and CSV export for analytics"
+            },
+            "requires": {
+                "moothold": ">=0.9.0-beta.1",
+                "php": ">=8.1"
+            },
+            "dependencies": [],
+            "category": "analytics",
+            "icon": "bar-chart",
+            "license": "MIT",
+            "stability": "placeholder"
+        },
+        {
+            "id": "moothold/tags",
+            "type": "extension",
+            "version": "1.0.0",
+            "sha256": "df314aa26ea3a94804cd84320e35af6327abb5ee07f6241a930e7136faacd4f6",
+            "size": 1904,
+            "download_url": "https://syntax-xxx.github.io/moothold-extensions/packages/moothold/tags/tags-1.0.0.zip",
+            "name": {
+                "de": "Tags",
+                "en": "Tags"
+            },
+            "description": {
+                "de": "Tags (max 5 pro Thread), Tag-Seiten, Tag-Filter",
+                "en": "Tags (max 5 per thread), tag pages, tag filter"
+            },
+            "requires": {
+                "moothold": ">=0.9.0-beta.1",
+                "php": ">=8.1"
+            },
+            "dependencies": [],
+            "category": "organization",
+            "icon": "tag",
+            "license": "MIT",
+            "stability": "placeholder"
+        },
+        {
+            "id": "moothold/theme-high-contrast",
+            "type": "theme",
+            "version": "1.0.0",
+            "sha256": "1fa21f40cf5ea8950635391fa3ddb4a35947758f4190bacee5a33950e9ee4c8f",
+            "size": 2677,
+            "download_url": "https://syntax-xxx.github.io/moothold-extensions/packages/moothold/theme-high-contrast/theme-high-contrast-1.0.0.zip",
+            "name": {
+                "en": "Theme High Contrast",
+                "de": "Theme High Contrast"
+            },
+            "description": {
+                "en": "High contrast accessibility theme",
+                "de": "Kontrastreiches Barrierefreiheitsthema"
+            },
+            "requires": {
+                "moothold": ">=0.9.0-beta.1",
+                "php": ">=8.1"
+            },
+            "dependencies": [],
+            "category": "accessibility",
+            "icon": "eye",
+            "license": "MIT",
+            "stability": "placeholder"
+        },
+        {
+            "id": "moothold/theme-midnight",
+            "type": "theme",
+            "version": "1.0.0",
+            "sha256": "fcd1b59a81a32ed87a925a26a7ce7eeac9dc04045d32eac789f5002a1b4e2fd3",
+            "size": 2641,
+            "download_url": "https://syntax-xxx.github.io/moothold-extensions/packages/moothold/theme-midnight/theme-midnight-1.0.0.zip",
+            "name": {
+                "en": "Theme Midnight",
+                "de": "Theme Midnight"
+            },
+            "description": {
+                "en": "Dark midnight blue theme",
+                "de": "Dunkles Mitternacht-blau Thema"
+            },
+            "requires": {
+                "moothold": ">=0.9.0-beta.1",
+                "php": ">=8.1"
+            },
+            "dependencies": [],
+            "category": "appearance",
+            "icon": "moon",
+            "license": "MIT",
+            "stability": "placeholder"
+        },
+        {
+            "id": "moothold/theme-paper",
+            "type": "theme",
+            "version": "1.0.0",
+            "sha256": "913af6d9c437c8275de9c4bf94f4f819307d19dfd6907f565842aaf5a3a27bcd",
+            "size": 2625,
+            "download_url": "https://syntax-xxx.github.io/moothold-extensions/packages/moothold/theme-paper/theme-paper-1.0.0.zip",
+            "name": {
+                "en": "Theme Paper",
+                "de": "Theme Paper"
+            },
+            "description": {
+                "en": "Warm cream-colored paper theme",
+                "de": "Warmes cremefarbenes Papiertema"
+            },
+            "requires": {
+                "moothold": ">=0.9.0-beta.1",
+                "php": ">=8.1"
+            },
+            "dependencies": [],
+            "category": "appearance",
+            "icon": "file-lines",
+            "license": "MIT",
+            "stability": "placeholder"
+        },
+        {
+            "id": "moothold/trust-levels",
+            "type": "extension",
+            "version": "1.0.0",
+            "sha256": "21eb60bec6bce51238d843f77575568d14af10721c79d3d2ea11165a068ca76c",
+            "size": 2196,
+            "download_url": "https://syntax-xxx.github.io/moothold-extensions/packages/moothold/trust-levels/trust-levels-1.0.0.zip",
+            "name": {
+                "de": "Vertrauensstufen",
+                "en": "Trust Levels"
+            },
+            "description": {
+                "de": "Reputation aus erhaltenen Reaktionen/L\u00f6sungen, Vertrauensstufen 0-3 mit konfigurierbaren Schwellenwerten und Grenzen",
+                "en": "Reputation from received reactions/solutions, trust levels 0-3 with configurable thresholds and limits"
+            },
+            "requires": {
+                "moothold": ">=0.9.0-beta.1",
+                "php": ">=8.1"
+            },
+            "dependencies": [],
+            "category": "community",
+            "icon": "shield",
+            "license": "MIT",
+            "stability": "placeholder"
+        },
+        {
+            "id": "moothold/wiki-posts",
+            "type": "extension",
+            "version": "1.0.0",
+            "sha256": "89df2d847f8917be2da51dd15534c53238a0971491476d4082cbcb2ec5ee8f2d",
+            "size": 2077,
+            "download_url": "https://syntax-xxx.github.io/moothold-extensions/packages/moothold/wiki-posts/wiki-posts-1.0.0.zip",
+            "name": {
+                "de": "Wiki-Beitr\u00e4ge",
+                "en": "Wiki Posts"
+            },
+            "description": "",
+            "requires": {
+                "moothold": ">=0.9.0-beta.1",
+                "php": ">=8.1"
+            },
+            "dependencies": [],
+            "category": "qna",
+            "icon": "book",
+            "license": "MIT",
+            "stability": "placeholder"
+        }
+    ],
+    "flavors": [
+        {
+            "id": "moothold/flavor-community",
+            "type": "flavor",
+            "version": "1.0.0",
+            "sha256": "869cfe42586fd08c80ebeaa7ceab6b2700901b9c9efa02f4c0c79e02afb0ceda",
+            "size": 2051,
+            "download_url": "https://syntax-xxx.github.io/moothold-extensions/packages/moothold/flavor-community/flavor-community-1.0.0.zip",
+            "name": {
+                "en": "Flavor Community",
+                "de": "Flavor Community"
+            },
+            "description": {
+                "en": "Community flavor with social features",
+                "de": "Community-Flavor mit sozialen Funktionen"
+            },
+            "requires": {
+                "moothold": ">=0.9.0-beta.1",
+                "php": ">=8.1",
+                "moothold/reactions": "^1.0",
+                "moothold/mentions": "^1.0",
+                "moothold/auth-2fa": "^1.0",
+                "moothold/anti-spam": "^1.0",
+                "moothold/polls": "^1.0"
+            },
+            "dependencies": {
+                "moothold/reactions": "^1.0",
+                "moothold/mentions": "^1.0",
+                "moothold/auth-2fa": "^1.0",
+                "moothold/anti-spam": "^1.0",
+                "moothold/polls": "^1.0"
+            },
+            "category": "distribution",
+            "icon": "users",
+            "license": "MIT",
+            "stability": "preview"
+        },
+        {
+            "id": "moothold/flavor-intranet",
+            "type": "flavor",
+            "version": "1.0.0",
+            "sha256": "d93e919c44af4be71b8a34d18457f4a619f820f69244dfe46978009920893239",
+            "size": 2053,
+            "download_url": "https://syntax-xxx.github.io/moothold-extensions/packages/moothold/flavor-intranet/flavor-intranet-1.0.0.zip",
+            "name": {
+                "en": "Flavor Intranet",
+                "de": "Flavor Intranet"
+            },
+            "description": {
+                "en": "Intranet flavor with organization features",
+                "de": "Intranet-Flavor mit Organisationsfunktionen"
+            },
+            "requires": {
+                "moothold": ">=0.9.0-beta.1",
+                "php": ">=8.1",
+                "moothold/auth-2fa": "^1.0",
+                "moothold/api-webhooks": "^1.0",
+                "moothold/seo-feeds": "^1.0",
+                "moothold/search-advanced": "^1.0"
+            },
+            "dependencies": {
+                "moothold/auth-2fa": "^1.0",
+                "moothold/api-webhooks": "^1.0",
+                "moothold/seo-feeds": "^1.0",
+                "moothold/search-advanced": "^1.0"
+            },
+            "category": "distribution",
+            "icon": "building",
+            "license": "MIT",
+            "stability": "preview"
+        },
+        {
+            "id": "moothold/flavor-support",
+            "type": "flavor",
+            "version": "1.0.0",
+            "sha256": "52f50b907d366bad90c3426ff3bd13f4a62bd26b3b0e3aa5d9dba80cb9e70623",
+            "size": 2046,
+            "download_url": "https://syntax-xxx.github.io/moothold-extensions/packages/moothold/flavor-support/flavor-support-1.0.0.zip",
+            "name": {
+                "en": "Flavor Support",
+                "de": "Flavor Support"
+            },
+            "description": {
+                "en": "Support flavor with ticketing and knowledge base",
+                "de": "Support-Flavor mit Ticketing und Wissensbasis"
+            },
+            "requires": {
+                "moothold": ">=0.9.0-beta.1",
+                "php": ">=8.1",
+                "moothold/announcements": "^1.0",
+                "moothold/wiki-posts": "^1.0",
+                "moothold/drafts": "^1.0"
+            },
+            "dependencies": {
+                "moothold/announcements": "^1.0",
+                "moothold/wiki-posts": "^1.0",
+                "moothold/drafts": "^1.0"
+            },
+            "category": "distribution",
+            "icon": "life-ring",
+            "license": "MIT",
+            "stability": "preview"
+        }
+    ],
+    "generated": "2026-12-09T18:31:45+00:00",
+    "base_url": "https://syntax-xxx.github.io/moothold-extensions",
+    "core": {
+        "version": "0.9.0-beta.2",
+        "download": "https://syntax-xxx.github.io/moothold-extensions/core/moothold-0.9.0-beta.2.tar.gz",
+        "sha256": "9df169efc84ce9f840dcf1264a372cf4b71ea96a883c37c7b33f9f21e628e28b",
+        "changelog": "0.9.0-beta.2 (in progress)\n\n- **REVIEW 65**: thread view restored (author links, reactions, linked mentions); wizard stores real extension ids; install failures are shown to the admin on step 7 and /admin; wizard flash is consumed once on /admin; release tarball excludes spec/review docs.\n- **REVIEW 64a-f (Beta 2 blockers) fixed**: /admin/setup flavor community now installs extensions from registry (reactions, mentions, polls, etc.) via FlavorManager+Registry; release tarball includes bin/moothold and all .htaccess files (.gitattributes cleaned); no debug writes in production; header nav 'Latest' appears correctly once in desktop + once in mobile drawer; /admin/setup step 2 lists registry packages pre-checked for chosen flavor with fallback; flavor fieldset styled with sr-only legend, no browser border, accent highlight on selection; keyboard shortcuts dialog has hidden inert at page end.\n- **CSRF fix for admin setup wizard**: The `/admin/setup` wizard now uses the standard CSRF helper functions (`csrf_token()` / `validate_csrf()`) instead of a custom `setup_csrf` session key. This fixes the CSRF token mismatch that caused the flavor selection step to fail (REVIEW 61c/d acceptance tests).\n- **Web setup wizard flavor extensions (REVIEW 61c/d)**: The `/admin/setup` wizard now installs flavor extensions from the signed registry immediately when the flavor is selected in step 1 (Flavor), matching the headless `bin/moothold install --flavor` behavior. Previously extensions were only installed on the final \"Review & Apply\" step (step 7), causing the acceptance test (which only submits step 1) to fail.\n- **One-line curl installer** (`install.sh`, REVIEW 61e): `curl -fsSL .../install.sh | bash` (also `| sudo bash`). Features: GitHub API release download with sha256 verification against signed registry index; auto-install PHP + extensions via package manager (apt, dnf, yum, pacman, apk, brew); systemd service creation (system unit for root, user unit + linger for non-root); web server config generation (Caddy with auto-HTTPS, nginx, Apache + php-fpm); TTY-aware colors, NO_COLOR support, pure bash spinner; re-run detection (offers `bin/moothold update`); pre-fills setup token in URL; opens browser on desktop. Options: `--yes` (non-interactive), `--dir`, `--channel stable|beta`, `--with-php`, `--service`, `--web builtin|caddy|nginx|apache`, `--domain`, `--port`. Test: `tests/test_install_oneliner.sh` (shellcheck-clean).\n- **install.sh hardening (REVIEW 63)**: `--service` now enables and starts the service automatically (`systemctl enable --now`); sha256 verification fails closed (dies if registry index unreachable or sha256 missing); `--dir` creates the directory if it doesn't exist (`mkdir -p`); zip/fileinfo extensions are checked but non-blocking (warn only); token file location unified to `storage/setup-token.txt`; username regex fixed.\n- **Install wizard UX (REVIEW 63h)**: Primary action button (Continue/Install) now appears before Back button in DOM order on all steps.\n- **Admin setup wizard styling (REVIEW 63b)**: `/admin/setup` now uses admin chrome (`_admin_top.php`/`_admin_bottom.php`) and links `moothold_design.css`.\n- **Release tarball hygiene (REVIEW 63g)**: Added `.gitattributes` with `export-ignore` for devteam/, docs-gbdb/, tests/acceptance/, tests/unit/, tests/e2e/, *.bak, debug*.php, *.log, *.pid.\n- **Admin notification polling fix (REVIEW 63i)**: Fixed `/api/notifications/count` 404 on admin pages \u2014 the JS poller now uses GET method (was defaulting to POST).\n- **UI refresh (REVIEW 62)**: Modernized forum UX per DESIGN.md \u2014 home page sort tabs (Latest/Top/New/Unanswered) + category filter; dense thread rows with avatar stacks, category chips, tabular meta; guest welcome banner with dismissible CTA; mobile bottom tab bar (Home, Search, New, Notifications, Me); thread page hover actions, quote-on-select, sticky reply button, timeline sidebar for long threads, jump-to-unread; keyboard shortcuts system (j/k, r, /, ?, n, u, h) with accessible `?` help modal; admin nav updated with Categories, mobile drawer; all styling uses DESIGN.md tokens.\n- **Admin setup wizard step progression fix**: Added unique `wizard_step_N` hidden field to each of the 7 steps in `/admin/setup` so the acceptance test's repeat-form detection (which compares field names) correctly distinguishes steps. All 35 wizard acceptance tests now pass.\n- Refactored `install.sh` for one-line curl installer and web-only install (REVIEW 61a): supports `curl|bash` execution, `--web builtin --yes` for non-interactive web mode with JSON output, color detection for pipes, and builtin server management.\n- Web install wizard (`/install`) streamlined to 4 steps: Token & Environment, Basics, Administrator, Done (REVIEW 61b): step 3 (Administrator) performs install, auto-login, and redirects to `/admin/setup`; no flavor/summary steps.\n- New `/admin/setup` setup wizard (7 steps: Flavor, Extensions, Look, Structure, Security, Legal, Review & Apply) (REVIEW 61c): step-by-step configuration with skip options, progress tracking, and final apply; stores config in session and applies on completion.\n- Fixed web setup wizard to properly auto-login admin and redirect to `/admin/setup` after installation (REVIEW 61d-e): step 3 (Administrator) now performs install, auto-login via `AuthManager::login()`, and issues HTTP Location redirect; session cookie persists correctly.\n- Version constraints (^, ~, >=, <, exact, ||, pre-release) are really checked (`Core\\\\VersionConstraint`) for flavors and extension installs; a package that requires a newer core or PHP is refused with a clear message. Official extensions now require `>=0.9.0-beta.1`.\n- Polls extension (`moothold/polls`, beta): poll on new thread (question, 2-10 options, multiple answers, end date), vote/results/close, results after voting or when closed. New core hooks: `thread.form`, `thread.created`, `thread.blocks`. Back in flavor-community."
+    }
+}
