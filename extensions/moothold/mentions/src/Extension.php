@@ -18,6 +18,10 @@ class Extension implements ExtensionInterface
         $api->addEvent('post.created', function ($row = [], $kind = 'reply') {
             return $this->onPostCreated((array)$row);
         });
+
+        $api->addEvent('post.rendering', function ($post) {
+            return $this->onPostRendering($post);
+        });
     }
 
     /** Usernames mentioned in a text (unique, in order, max MAX_PER_POST). Code spans and blocks are ignored. */
@@ -33,6 +37,69 @@ class Extension implements ExtensionInterface
             if (count($out) >= self::MAX_PER_POST) { break; }
         }
         return array_values($out);
+    }
+
+    /**
+     * Link @mentions in HTML body text.
+     * Replaces @username in TEXT nodes with <a class="mention" href="/u/NAME">@NAME</a>.
+     * Does not modify content inside <a>, <code>, <pre> tags or tag attributes.
+     * Trailing . or - on the name is stripped and left outside the link.
+     */
+    public static function linkMentions(string $html): string
+    {
+        // Split into text and tag parts, capturing the delimiters (tags).
+        $parts = preg_split('/(<[^>]*>)/', $html, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY);
+        if ($parts === false || $parts === []) { return $html; }
+
+        $openTags = ['a', 'code', 'pre'];
+        $depth = 0;
+
+        $result = [];
+        foreach ($parts as $part) {
+            // Check if this part is an HTML tag
+            if ($part[0] === '<') {
+                // Extract tag name from the opening tag
+                if (preg_match('/^<\/?([a-zA-Z][a-zA-Z0-9]*)/', $part, $m)) {
+                    $tagName = strtolower($m[1]);
+                    // Closing tag decreases depth
+                    if ($part[1] === '/') {
+                        $depth--;
+                    } else {
+                        // Opening tag: increment depth if it's a tag we're protecting
+                        if (in_array($tagName, $openTags, true)) {
+                            $depth++;
+                        }
+                    }
+                }
+                $result[] = $part;
+            } elseif ($depth > 0) {
+                // Inside a protected tag — leave unchanged
+                $result[] = $part;
+            } else {
+                // Text node outside protected tags — process mentions
+                $result[] = self::linkMentionsInText($part);
+            }
+        }
+        return implode('', $result);
+    }
+
+    /**
+     * Replace @username mentions in a plain text node with link HTML.
+     */
+    private static function linkMentionsInText(string $text): string
+    {
+        // Pattern matches @username; the negative lookbehind ensures we're not in the middle of a username
+        $pattern = '/(?<![A-Za-z0-9_@.\/-])@([A-Za-z0-9_][A-Za-z0-9_.-]{1,31})/';
+        return preg_replace_callback($pattern, function ($matches) {
+            $name = $matches[1];
+            // Strip trailing . or - and leave them outside the link
+            $cleanName = rtrim($name, '.-');
+            $suffix = substr($name, strlen($cleanName));
+            $escapedName = htmlspecialchars($cleanName, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            $escapedAt = htmlspecialchars('@', ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            $escapedSuffix = htmlspecialchars($suffix, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            return '<a class="mention" href="/u/' . $escapedName . '">' . $escapedAt . $escapedName . '</a>' . $escapedSuffix;
+        }, $text);
     }
 
     private function onPostCreated(array $row): int
@@ -60,6 +127,18 @@ class Extension implements ExtensionInterface
             if ($ok) { $n++; }
         }
         return $n;
+    }
+
+    /**
+     * Add mention links to body_html during rendering.
+     */
+    private function onPostRendering(array $post): array
+    {
+        $bodyHtml = $post['body_html'] ?? '';
+        if ($bodyHtml !== '') {
+            $post['body_html'] = self::linkMentions($bodyHtml);
+        }
+        return $post;
     }
 
     public function boot(): void {}
